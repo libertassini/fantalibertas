@@ -1623,7 +1623,7 @@ let pronosticiEsiti = [
 // utente corrente in sessione (non persistito)
 let currentUser = null; // { nome, cognome, email, assoc }
 let selected = [];
-let kickoffDate = new Date('2026-12-13T18:00');
+let kickoffDate = new Date('2026-12-16T21:00');
 let matchId = kickoffDate.toISOString().slice(0,10).replace(/-/g,''); // es. "20260610" — uguale per tutti
 let countdownTimer = null;
 let votingClosed = false;
@@ -1659,10 +1659,10 @@ let pronosticiScelti = {}; // scelte utente in sessione: { p1:"Trapani", ... }
 ──────────────────────────────────────────────────────────────── */
 let sponsorGiornata = {
   attivo: true,
-  foto:  "leopardi.png",   // immagine principale dello sponsor (carica su GitHub, root)
+  foto:  "libeccio.png",   // immagine principale dello sponsor (carica su GitHub, root)
   logo:  "",              // logo sponsor (facoltativo)
-  nome:  "Cantine Leopardi, Via del Cerrone 9 - Fauglia",              // nome sponsor (facoltativo, mostrato sotto)
-  social: "https://www.instagram.com/cantine_leopardi?lqvp=MWx0YmNsMTJsYjJjZw=="              // link pagina social sponsor (facoltativo): mostra "Seguici sui nostri canali social"
+  nome:  "Pasticceria Libeccio, Via degli Arrotini 7",              // nome sponsor (facoltativo, mostrato sotto)
+  social: "https://www.instagram.com/pasticceria_libeccio?jplx=MXhtaGpzeTR0angxcw=="              // link pagina social sponsor (facoltativo): mostra "Seguici sui nostri canali social"
 };
 
 /* ────────────────────────────────────────────────────────────────
