@@ -232,28 +232,6 @@ input:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(139,13,47,0.25)
 }
 
 /* ════════════════════════════════════════════
-   PANNELLO PERCENTUALI DI VOTO DELLA GIORNATA
-════════════════════════════════════════════ */
-.pct-sub{font-size:11.5px;color:var(--muted);line-height:1.5;margin-bottom:14px}
-.pct-sub b{color:var(--text)}
-.pct-group-l{font-family:var(--font-b);font-size:10px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:rgba(192,154,170,0.65);margin:16px 0 9px}
-.pct-group-l:first-child{margin-top:0}
-.pct-row{display:flex;align-items:center;gap:10px;padding:7px 0}
-.pct-ph{flex:0 0 auto;width:30px;height:30px;border-radius:8px;object-fit:cover}
-.pct-ph-txt{flex:0 0 auto;width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,rgba(174,16,64,0.3),rgba(26,0,8,0.6));font-family:var(--font-d);font-size:12px;color:#fff}
-.pct-main{flex:1;min-width:0}
-.pct-nm{font-size:12px;color:var(--text);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:4px}
-.pct-track{height:7px;border-radius:4px;background:rgba(255,255,255,0.07);overflow:hidden}
-.pct-fill{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--orange),var(--orange2));transition:width .7s cubic-bezier(.2,.8,.2,1)}
-.pct-fill.alt{background:linear-gradient(90deg,#4A7FB5,#6FA8DC)}
-.pct-row .pron-logo,.pct-row .pron-logo-ph{width:30px;height:30px;flex:0 0 auto;font-size:11px;filter:none}
-.pct-val{flex:0 0 auto;font-family:var(--font-d);font-size:17px;color:var(--text);min-width:44px;text-align:right}
-.pct-pron{border:1px solid var(--line);border-radius:13px;padding:11px 13px;margin-bottom:10px;background:rgba(255,255,255,0.025)}
-.pct-pron-q{font-size:11px;color:var(--muted);margin-bottom:8px;line-height:1.3}
-.pct-empty{font-size:12px;color:var(--muted);text-align:center;padding:14px 0;line-height:1.5}
-.pct-warn{font-size:10.5px;color:rgba(192,154,170,0.6);line-height:1.5;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
-
-/* ════════════════════════════════════════════
    MODALE TREND VOTI GIOCATORE
 ════════════════════════════════════════════ */
 .trend-card{max-width:440px;text-align:left;padding:22px 20px 20px;max-height:88vh;overflow-y:auto}
@@ -285,6 +263,151 @@ input:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(139,13,47,0.25)
   .trend-stats{gap:5px}
   .trend-stat-v{font-size:17px}
 }
+
+/* ════════════════════════════════════════════
+   EXIT POLL — percentuali di voto della giornata
+════════════════════════════════════════════ */
+.ep-card{padding:0;overflow:hidden;background:linear-gradient(180deg,rgba(26,0,8,0.92),rgba(45,0,20,0.85));border:1px solid rgba(232,169,187,0.22)}
+.ep-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 16px;background:linear-gradient(90deg,#8B0D2F,#C81A3F);border-bottom:2px solid #F7D774}
+.ep-head-l{display:flex;align-items:center;gap:10px;min-width:0}
+.ep-title{font-family:var(--font-hero);font-size:22px;letter-spacing:1.5px;color:#fff;line-height:1;white-space:nowrap}
+.ep-live{display:inline-flex;align-items:center;gap:5px;font-family:var(--font-d);font-size:10px;font-weight:700;letter-spacing:1.4px;color:#1A0008;background:#fff;border-radius:3px;padding:3px 7px 2px;line-height:1}
+.ep-live i{width:7px;height:7px;border-radius:50%;background:#E0182D;display:block;animation:epBlink 1.2s ease-in-out infinite}
+.ep-live.off{background:#F7D774}
+.ep-live.off i{background:#1A0008;animation:none}
+@keyframes epBlink{0%,100%{opacity:1}50%{opacity:.25}}
+.ep-match{font-family:var(--font-d);font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,0.88);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ep-body{padding:14px 16px 16px}
+.ep-meta{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin-bottom:16px}
+.ep-meta b{font-family:var(--font-num);font-size:22px;font-weight:600;color:#fff;line-height:.8;letter-spacing:.3px}
+.ep-sec{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 12px}
+.ep-sec-t{font-family:var(--font-d);font-size:12px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:#fff}
+.ep-sec-t::before{content:'';display:inline-block;width:10px;height:10px;background:#C81A3F;margin-right:8px;vertical-align:-1px}
+.ep-sec-r{font-size:10px;color:rgba(192,154,170,0.75);letter-spacing:.3px}
+/* top 3: colonne da exit poll */
+.ep-top{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:end;padding-bottom:4px}
+.ep-col{display:flex;flex-direction:column;align-items:center;min-width:0}
+.ep-col-v{font-family:var(--font-num);font-size:40px;font-weight:600;line-height:.85;color:#fff;letter-spacing:.3px;margin-bottom:6px}
+.ep-col-v small{font-size:20px;color:rgba(255,255,255,0.7);margin-left:1px}
+.ep-col-bar{width:100%;max-width:74px;border-radius:4px 4px 0 0;background:linear-gradient(180deg,#E8567E,#8B0D2F);position:relative;transform-origin:bottom;animation:epGrow .9s cubic-bezier(.2,.8,.2,1) both}
+.ep-col:first-child .ep-col-bar{background:linear-gradient(180deg,#F7D774 0%,#E8567E 38%,#8B0D2F 100%)}
+.ep-col-rk{position:absolute;top:6px;left:0;right:0;text-align:center;font-family:var(--font-hero);font-size:15px;color:rgba(255,255,255,0.85)}
+@keyframes epGrow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.ep-base{grid-column:1/-1;height:2px;background:rgba(255,255,255,0.55);margin-top:-2px}
+.ep-col-ph{width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:top center;border:2px solid #fff;margin-top:-23px;background:#2D0014;position:relative;z-index:1}
+.ep-col-ph.ini{display:flex;align-items:center;justify-content:center;font-family:var(--font-d);font-size:15px;font-weight:700;color:#fff}
+.ep-col-n{font-family:var(--font-d);font-size:13px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:#fff;margin-top:6px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ep-top-wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+/* gli altri: righe sintetiche */
+.ep-rest{display:grid;grid-template-columns:1fr 1fr;column-gap:18px;row-gap:10px;margin-top:18px;padding-top:14px;border-top:1px dashed rgba(232,169,187,0.2)}
+.ep-r{display:grid;grid-template-columns:26px minmax(0,1fr) auto;align-items:center;column-gap:8px}
+.ep-r-ph{width:26px;height:26px;border-radius:50%;object-fit:cover;object-position:top center;background:#2D0014}
+.ep-r-ph.ini{display:flex;align-items:center;justify-content:center;font-family:var(--font-d);font-size:10px;font-weight:700;color:#fff}
+.ep-r-n{font-family:var(--font-d);font-size:11.5px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:rgba(255,255,255,0.88);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.1}
+.ep-r-t{height:4px;border-radius:2px;background:rgba(255,255,255,0.08);margin-top:4px;overflow:hidden}
+.ep-r-t span{display:block;height:100%;border-radius:2px;background:#C81A3F}
+.ep-r-v{font-family:var(--font-num);font-size:21px;font-weight:600;color:#fff;line-height:1;min-width:34px;text-align:right}
+.ep-r-v.zero{color:rgba(255,255,255,0.35)}
+/* pronostici: duelli stile referendum */
+.ep-duels{margin-top:22px}
+.ep-duel{padding:12px 0 13px;border-top:1px solid rgba(232,169,187,0.12)}
+.ep-duel:first-of-type{border-top:none;padding-top:2px}
+.ep-d-top{display:flex;align-items:center;gap:9px}
+.ep-d-top .pron-logo,.ep-d-top .pron-logo-ph{width:32px;height:32px;flex:0 0 auto;font-size:11px;filter:none}
+.ep-d-v{font-family:var(--font-num);font-size:36px;font-weight:600;line-height:.8;color:rgba(255,255,255,0.42)}
+.ep-d-v.lead{color:#fff}
+.ep-d-v small{font-size:18px}
+.ep-d-mid{flex:1}
+.ep-d-bar{display:flex;gap:2px;height:12px;margin:9px 0 7px;border-radius:3px;overflow:hidden;background:rgba(255,255,255,0.06)}
+.ep-d-bar .h{background:linear-gradient(90deg,#8B0D2F,#E8567E);transform-origin:left;animation:epGrowX .9s cubic-bezier(.2,.8,.2,1) both}
+.ep-d-bar .a{background:linear-gradient(90deg,#9DBBD9,#5E86AE);transform-origin:right;animation:epGrowX .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes epGrowX{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.ep-d-names{display:flex;justify-content:space-between;gap:10px;font-family:var(--font-d);font-size:10.5px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:rgba(255,255,255,0.6)}
+.ep-d-names span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:48%}
+.ep-d-names .lead{color:#fff}
+.ep-d-empty{font-size:11.5px;color:var(--muted);padding:8px 0 2px}
+.ep-foot{font-size:10px;color:rgba(192,154,170,0.6);line-height:1.5;padding:10px 16px 12px;border-top:1px solid rgba(232,169,187,0.12);background:rgba(0,0,0,0.18)}
+@media(max-width:380px){
+  .ep-rest{grid-template-columns:1fr}
+  .ep-col-v{font-size:34px}
+  .ep-top,.ep-top-wrap{gap:8px}
+}
+@media(prefers-reduced-motion:reduce){.ep-col-bar,.ep-d-bar .h,.ep-d-bar .a{animation:none}.ep-live i{animation:none}}
+
+/* ════════════════════════════════════════════
+   WRAPPED — pagina dopo "Partecipa"
+════════════════════════════════════════════ */
+.wri{position:relative;overflow:hidden;text-align:center;padding:26px 20px 20px;background:radial-gradient(circle at 85% -10%,rgba(232,86,126,0.35),transparent 55%),radial-gradient(circle at 0% 110%,rgba(247,215,116,0.16),transparent 50%),linear-gradient(165deg,#3a0717,#1A0008)}
+.wri-k{font-family:var(--font-d);font-size:11px;font-weight:700;letter-spacing:2.4px;text-transform:uppercase;color:#F7D774}
+.wri-t{font-family:var(--font-hero);font-size:38px;line-height:1;letter-spacing:.5px;color:#fff;text-transform:uppercase;margin:8px 0 6px}
+.wri-t span{color:#E8567E}
+.wri-s{font-size:13px;color:var(--muted);line-height:1.5;max-width:340px;margin:0 auto 18px}
+.wri-prev{position:relative;width:180px;height:320px;margin:0 auto 16px;border-radius:16px;overflow:hidden;cursor:pointer;box-shadow:0 18px 44px rgba(0,0,0,0.55),0 0 0 1px rgba(255,255,255,0.08);transform:rotate(-2deg);transition:transform .25s}
+.wri-prev:hover{transform:rotate(0) scale(1.02)}
+.wri-prev .wr-s{transform:scale(.5);transform-origin:0 0}
+.wri-play{position:absolute;left:50%;top:36%;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;background:rgba(255,244,232,0.94);display:flex;align-items:center;justify-content:center;z-index:5;box-shadow:0 8px 24px rgba(0,0,0,0.45);animation:wriPulse 2.2s ease-in-out infinite}
+.wri-play::after{content:'';border-style:solid;border-width:11px 0 11px 18px;border-color:transparent transparent transparent #8B0D2F;margin-left:5px}
+@keyframes wriPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.wri-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-bottom:16px}
+.wri-chip{font-size:11.5px;color:#F0DCE3;background:rgba(255,255,255,0.06);border:1px solid rgba(232,169,187,0.25);border-radius:20px;padding:5px 12px}
+.wri-chip b{font-family:var(--font-num);font-size:17px;font-weight:600;color:#fff;margin-right:3px}
+.wri-share{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 12px}
+.wri-sb{display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 4px;border-radius:12px;border:1px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.04);color:#fff;font-family:var(--font-b);font-size:11.5px;cursor:pointer;transition:all .2s}
+.wri-sb:hover{border-color:rgba(232,169,187,0.5);background:rgba(255,255,255,0.08)}
+.wri-sb svg{width:22px;height:22px}
+.wri-sb.wa svg{color:#25D366}.wri-sb.ig svg{color:#E1306C}.wri-sb.dl svg{color:#F7D774}
+.wri-note{font-size:10.5px;color:rgba(192,154,170,0.6);margin-top:10px;line-height:1.45}
+
+/* ════════════════════════════════════════════
+   WRAPPED — lettore di storie a tutto schermo
+════════════════════════════════════════════ */
+.wr-ov{position:fixed;inset:0;z-index:950;background:#0b0004;display:none;align-items:center;justify-content:center;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.wr-ov.open{display:flex;animation:obFade .25s ease both}
+.wr-stage{position:relative;overflow:hidden;background:#1A0008}
+.wr-stage.framed{border-radius:18px;box-shadow:0 30px 90px rgba(0,0,0,0.7)}
+.wr-scaler{position:absolute;left:0;top:0;width:360px;height:640px;transform-origin:0 0}
+.wr-bars{position:absolute;top:9px;left:9px;right:9px;display:flex;gap:4px;z-index:10;pointer-events:none}
+.wr-bar{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,0.3);overflow:hidden}
+.wr-bar i{display:block;height:100%;width:0;background:#fff}
+.wr-bar.done i{width:100%}
+.wr-x{position:absolute;top:20px;right:10px;z-index:11;width:36px;height:36px;border-radius:50%;border:none;background:rgba(0,0,0,0.28);color:#fff;font-size:17px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.wr-foot{position:absolute;left:0;right:0;bottom:0;z-index:11;display:flex;justify-content:center;gap:8px;padding:28px 12px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,0.42))}
+.wr-fb{display:inline-flex;align-items:center;gap:6px;border:none;border-radius:22px;padding:10px 15px;background:#FFF4E8;color:#1A0008;font-family:var(--font-d);font-size:13px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,0.35)}
+.wr-fb svg{width:16px;height:16px}
+.wr-fb.wa{background:#25D366;color:#06210f}
+.wr-fb.ig{background:linear-gradient(135deg,#833AB4,#E1306C 55%,#F77737);color:#fff}
+.wr-fb.ghost{background:rgba(255,255,255,0.16);color:#fff;box-shadow:none}
+.wr-toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:1000;background:rgba(10,0,4,0.88);color:#fff;font-size:12.5px;padding:8px 14px;border-radius:18px;white-space:nowrap;display:none}
+.wr-toast.show{display:block;animation:obFade .2s ease both}
+.wr-hint{position:absolute;inset:auto 0 70px 0;text-align:center;font-size:11px;color:rgba(255,255,255,0.55);z-index:9;pointer-events:none}
+
+/* ── slide (disegnate a 360×640, scalate al contenitore) ── */
+.wr-s{position:absolute;left:0;top:0;width:360px;height:640px;overflow:hidden;font-family:'Inter',sans-serif;color:#fff;box-sizing:border-box}
+.wr-s *{box-sizing:border-box}
+.wr-s .wr-shape{position:absolute;border-radius:50%}
+.wr-s .wr-brand{position:absolute;left:22px;top:34px;font-family:'Oswald',sans-serif;font-size:10.5px;font-weight:700;letter-spacing:2.2px;text-transform:uppercase;opacity:.85}
+.wr-s .wr-url{position:absolute;left:0;right:0;bottom:18px;text-align:center;font-family:'Oswald',sans-serif;font-size:10px;font-weight:500;letter-spacing:1.4px;text-transform:uppercase;opacity:.6}
+.wr-s .wr-k{font-family:'Oswald',sans-serif;font-size:17px;font-weight:500;letter-spacing:.4px;line-height:1.25}
+.wr-s .wr-big{font-family:'Anton',sans-serif;line-height:.86;letter-spacing:.5px}
+.wr-s .wr-num{font-family:'Teko',sans-serif;font-weight:600;line-height:.8}
+.wr-s .wr-ph{background-color:#3a0717;background-size:cover;background-position:top center;background-repeat:no-repeat}
+.wr-s .wr-ini{display:flex;align-items:center;justify-content:center;font-family:'Anton',sans-serif;color:rgba(255,255,255,0.8)}
+.wr-s .wr-logo{background-color:#FFF4E8;background-size:72%;background-position:center;background-repeat:no-repeat;border-radius:50%}
+.wr-s .wr-logo.wr-ini{background:#FFF4E8;color:#8B0D2F}
+/* entrate animate (lo stato finale è quello di base: l'esportazione lo usa così com'è) */
+.wr-live .wr-a{animation:wrUp .75s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
+.wr-live .wr-az{animation:wrZoom .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
+.wr-live .wr-ap{animation:wrPop .6s cubic-bezier(.3,1.5,.5,1) both;animation-delay:var(--d,0s)}
+.wr-live .wr-shape{animation:wrDrift 7s ease-in-out infinite alternate}
+.wr-live .wr-bar-g{transform-origin:bottom;animation:wrGrow .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
+@keyframes wrUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes wrZoom{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@keyframes wrPop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
+@keyframes wrGrow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes wrDrift{from{transform:translate(0,0)}to{transform:translate(14px,-18px)}}
+@media(prefers-reduced-motion:reduce){.wr-live .wr-a,.wr-live .wr-az,.wr-live .wr-ap,.wr-live .wr-shape,.wr-live .wr-bar-g{animation:none}}
+/* host fuori schermo per generare i PNG */
+.wr-cap{position:fixed;left:-99999px;top:0;width:360px;height:640px;overflow:hidden}
 
 /* bottoni */
 .btn{width:100%;padding:13px;font-family:var(--font-d);font-size:17px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:white;background:var(--orange);border:none;border-radius:var(--r);cursor:pointer;transition:opacity .2s,transform .1s}
@@ -1121,6 +1244,16 @@ input:focus{box-shadow:0 0 0 3px rgba(174,16,64,0.25),0 0 18px rgba(174,16,64,0.
     <button class="ob-btn-sec" onclick="chiudiConfermaVoto()">Annulla e rivedi</button>
   </div>
 </div>
+<!-- Wrapped: lettore di storie a tutto schermo -->
+<div id="wrOv" class="wr-ov" role="dialog" aria-label="FantaLibertas Wrapped">
+  <div class="wr-stage" id="wrStage">
+    <div class="wr-scaler" id="wrScaler"></div>
+    <div class="wr-bars" id="wrBars"></div>
+    <button class="wr-x" type="button" onclick="wrClose()" aria-label="Chiudi">✕</button>
+    <div class="wr-foot" id="wrFoot"></div>
+  </div>
+</div>
+<div class="wr-toast" id="wrToast" role="status"></div>
 <!-- modale: trend voti del singolo giocatore -->
 <div id="trendModal" class="ob-overlay" style="display:none" onclick="if(event.target===this)chiudiTrend()">
   <div class="ob-card trend-card">
@@ -1234,16 +1367,40 @@ input:focus{box-shadow:0 0 0 3px rgba(174,16,64,0.25),0 0 18px rgba(174,16,64,0.
           </label>
           <div class="form-error err-sm" id="errPrivacy">Devi accettare per partecipare</div>
         </div>
-        <button class="btn btn-hero" style="margin-top:.7rem" onclick="submitReg()">🏀 Partecipa al FantaLibertas!</button>
+        <button class="btn btn-hero" id="regGoBtn" style="margin-top:.7rem" onclick="submitReg()">🏀 Partecipa al FantaLibertas!</button>
       </div>
     </div>
 
-    <!-- percentuali di voto della giornata (giocatori + pronostici) -->
-    <div class="card" id="pctCard" style="display:none">
-      <div class="section-label">Percentuali di voto della giornata</div>
-      <div class="pct-sub" id="pctSub"></div>
-      <div id="pctBox"></div>
-      <div class="pct-warn">Le percentuali si aggiornano man mano che arrivano i voti e possono avere qualche minuto di ritardo.</div>
+    <!-- pagina "Il tuo Wrapped è pronto" (dopo Partecipa, solo per chi ha già giocato) -->
+    <div id="stepWrapped" style="display:none">
+      <div class="card wri">
+        <div class="wri-k">FantaLibertas Wrapped · <span id="wriSeason"></span></div>
+        <div class="wri-t">È pronto, <span id="wriNome"></span>!</div>
+        <div class="wri-s">La tua stagione amaranto in <b id="wriN"></b> storie: rivivila e condividila su WhatsApp e Instagram.</div>
+        <div class="wri-prev" id="wriPrev" onclick="wrOpen(0)" role="button" aria-label="Guarda il tuo Wrapped"></div>
+        <div class="wri-chips" id="wriChips"></div>
+        <button class="btn" type="button" onclick="wrOpen(0)">▶ Guarda il tuo Wrapped</button>
+        <div class="wri-share">
+          <button class="wri-sb wa" type="button" onclick="wrShare(wrUltima(),'wa')"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.97L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm4.52 11.99c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.42h-.47c-.16 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74 1.53.66 2.12.72 2.88.6.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg>WhatsApp</button>
+          <button class="wri-sb ig" type="button" onclick="wrShare(wrUltima(),'ig')"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 01-1.38-.9 3.7 3.7 0 01-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16zm0 1.62c-3.14 0-3.51.01-4.75.07-1.15.05-1.77.24-2.19.41-.55.21-.94.47-1.35.88-.41.41-.67.8-.88 1.35-.16.42-.36 1.04-.41 2.19-.06 1.24-.07 1.61-.07 4.75s.01 3.51.07 4.75c.05 1.15.25 1.77.41 2.19.21.55.47.94.88 1.35.41.41.8.67 1.35.88.42.16 1.04.36 2.19.41 1.24.06 1.61.07 4.75.07s3.51-.01 4.75-.07c1.15-.05 1.77-.25 2.19-.41.55-.21.94-.47 1.35-.88.41-.41.67-.8.88-1.35.16-.42.36-1.04.41-2.19.06-1.24.07-1.61.07-4.75s-.01-3.51-.07-4.75c-.05-1.15-.25-1.77-.41-2.19a3.6 3.6 0 00-.88-1.35 3.6 3.6 0 00-1.35-.88c-.42-.16-1.04-.36-2.19-.41-1.24-.06-1.61-.07-4.75-.07zM12 6.87A5.13 5.13 0 106.87 12 5.13 5.13 0 0012 6.87zm0 8.46A3.33 3.33 0 1115.33 12 3.33 3.33 0 0112 15.33zm6.54-8.66a1.2 1.2 0 11-1.2-1.2 1.2 1.2 0 011.2 1.2z"/></svg>Instagram</button>
+          <button class="wri-sb dl" type="button" onclick="wrShare(wrUltima(),'dl')"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 15.5l-4-4h2.5V4h3v7.5H16l-4 4zM5 18h14v2H5v-2z"/></svg>Scarica</button>
+        </div>
+        <button class="btn btn-outline" type="button" id="wriGo" onclick="wrContinua()">Continua al voto →</button>
+        <div class="wri-note">Immagini in formato storia (1080×1920). La card non contiene la tua email.</div>
+      </div>
+    </div>
+
+    <!-- exit poll: percentuali di voto della giornata (giocatori + pronostici), sempre visibili -->
+    <div class="card ep-card" id="pctCard" style="display:none">
+      <div class="ep-head">
+        <div class="ep-head-l"><span class="ep-live" id="epLive"><i></i>LIVE</span><span class="ep-title" id="epTitle">EXIT POLL</span></div>
+        <div class="ep-match" id="epMatch"></div>
+      </div>
+      <div class="ep-body">
+        <div class="ep-meta" id="pctSub"></div>
+        <div id="pctBox"></div>
+      </div>
+      <div class="ep-foot">Dati indicativi, aggiornati con qualche minuto di ritardo. Ogni tifoso schiera 3 giocatori: per questo le percentuali dei giocatori sommano più di 100.</div>
     </div>
 
     <!-- step 2: selezione giocatori -->
@@ -1655,6 +1812,44 @@ let pronostici = [
   { id:"p3", casa:"Elachem Vigevano", casaLogo:"vigevano.png",   trasferta:"Gemini Mestre",  trasfertaLogo:"mestre.png" },
 ];
 let pronosticiScelti = {}; // scelte utente in sessione: { p1:"Trapani", ... }
+
+/* ────────────────────────────────────────────────────────────────
+   LOGHI DELLE SQUADRE (usati dal Wrapped)
+   Parola chiave contenuta nel nome della squadra → file del logo su GitHub (root).
+   Se un file manca, al suo posto compaiono le iniziali: nessun errore.
+   I loghi dei pronostici della giornata vengono presi in automatico da "pronostici".
+──────────────────────────────────────────────────────────────── */
+let loghiSquadre = {
+  "Libertas": "libertas1.png",  "Pesaro": "pesaro.png",       "Avellino": "avellino.png",
+  "Rieti": "rieti.png",         "Vigevano": "vigevano.png",   "Mestre": "mestre.png",
+  "Pistoia": "pistoia.png",     "Bologna": "bologna.png",     "Forlì": "forlì.png",
+  "Ruvo": "ruvo.png",           "Sassari": "sassari.png",     "Torino": "torino.png",
+  "Caserta": "caserta.png",     "Brindisi": "brindisi.png",   "Milano": "milano.png",
+  "Cividale": "cividale.png",   "Rimini": "rimini.png",       "Montecatini": "montecatini.png",
+  "Cento": "cento.png",         "Cremona": "cremona.png"
+};
+
+// iniziali di un nome ("Matteo Piccoli" → "MP"): usate quando manca una foto o un logo
+function initials(nome) {
+  return String(nome || '?').trim().split(/\s+/).map(w => w[0] || '').join('').toUpperCase().slice(0, 2) || '?';
+}
+// logo di una squadra: prima i pronostici della giornata, poi la tabella qui sopra
+function logoSquadra(nome) {
+  const n = String(nome || '').trim();
+  if (!n) return '';
+  for (const p of (pronostici || [])) {
+    if (p.casa === n && p.casaLogo) return p.casaLogo;
+    if (p.trasferta === n && p.trasfertaLogo) return p.trasfertaLogo;
+  }
+  const low = n.toLowerCase();
+  for (const [k, v] of Object.entries(loghiSquadre || {})) if (low.includes(k.toLowerCase())) return v;
+  return '';
+}
+// esclude dai conteggi le opzioni che non sono squadre ("Vincente (Selezionare)", "LL:% Tiri…")
+function isSquadraVera(t) {
+  const x = String(t || '').trim();
+  return x.length > 2 && !/[:%()]/.test(x) && !/^(vincente|perdente)\b/i.test(x);
+}
 
 /* ────────────────────────────────────────────────────────────────
    SPONSOR DI GIORNATA (schermata mostrata all'avvio, dopo lo splash)
@@ -2100,6 +2295,7 @@ function mostraVotoGiaInviato(voto) {
 
 // dal riepilogo si torna alla schermata iniziale (es. per controllare un'altra email)
 function tornaAllaRegistrazione() {
+  const pw = document.getElementById('stepWrapped'); if (pw) pw.style.display = 'none';
   document.getElementById('stepVotoRO').style.display = 'none';
   document.getElementById('stepVoto').style.display   = 'none';
   document.getElementById('stepReg').style.display    = 'block';
@@ -2133,32 +2329,52 @@ async function submitReg() {
   // salva i dati per velocizzare i prossimi voti (restano modificabili)
   try { localStorage.setItem('fl_user', JSON.stringify({ nome, cognome, email })); } catch (e) {}
 
-  if (votingClosed) {
-    alert('Le votazioni per questa partita sono chiuse.');
-    return;
-  }
-
-  // se ha già votato, non blocca con un avviso: mostra la formazione inviata in sola lettura
   const mid = matchId || 'default';
   const key = email + '_' + mid;
-  const voto = await getVotoUtente(email, mid);
-  if (voto) {
-    currentUser = { nome, cognome, email, assoc: assocVal, privacyTs };
-    mostraVotoGiaInviato(voto);
-    return;
-  }
-  // il foglio potrebbe non essere raggiungibile: in quel caso vale il voto salvato in locale
-  if (votes[key]) {
-    currentUser = { nome, cognome, email, assoc: assocVal, privacyTs };
-    mostraVotoGiaInviato(votoDaLocale(votes[key]));
-    return;
-  }
-
   currentUser = { nome, cognome, email, assoc: assocVal, privacyTs };
+
+  // stato di caricamento sul pulsante: voto già inviato e Wrapped si leggono insieme
+  const btn = document.getElementById('regGoBtn');
+  if (btn && btn.disabled) return;                       // evita il doppio tocco
+  const btnHtml = btn ? btn.innerHTML : '';
+  if (btn) { btn.disabled = true; btn.innerHTML = '⏳ Un attimo…'; }
+  try {
+    const [voto, prof] = await Promise.all([
+      votingClosed ? Promise.resolve(null) : getVotoUtente(email, mid),
+      conTimeout(getProfiloData(email), 8000).catch(() => null)   // il Wrapped non deve mai bloccare il voto
+    ]);
+
+    // cosa succede dopo la pagina Wrapped (o subito, se non c'è un Wrapped da mostrare)
+    let next, etichetta;
+    if (votingClosed) {
+      next = () => tornaAllaRegistrazione(); etichetta = '↩ Torna indietro';
+    } else if (voto) {
+      // ha già votato: riepilogo in sola lettura invece di un avviso
+      next = () => mostraVotoGiaInviato(voto); etichetta = 'Vedi il voto inviato →';
+    } else if (votes[key]) {
+      // il foglio potrebbe non essere raggiungibile: vale il voto salvato in locale
+      next = () => mostraVotoGiaInviato(votoDaLocale(votes[key])); etichetta = 'Vedi il voto inviato →';
+    } else {
+      next = () => vaiAlVoto(email, nome); etichetta = 'Continua al voto →';
+    }
+
+    if (wrHaDati(prof)) {
+      try { await wrPrepare(prof); mostraPaginaWrapped(prof, next, etichetta); return; }
+      catch (err) { /* se il Wrapped non si prepara, si prosegue normalmente */ }
+    }
+    if (votingClosed) { alert('Le votazioni per questa partita sono chiuse.'); return; }
+    next();
+  } finally {
+    if (btn) { btn.disabled = false; btn.innerHTML = btnHtml; }
+  }
+}
+
+// schermata di selezione della formazione
+function vaiAlVoto(email, nome) {
   selected = [];
   pronosticiScelti = {};
   document.getElementById('editBanner').style.display = 'none';
-
+  const pw = document.getElementById('stepWrapped'); if (pw) pw.style.display = 'none';
   document.getElementById('stepReg').style.display    = 'none';
   document.getElementById('stepVotoRO').style.display = 'none';
   document.getElementById('stepVoto').style.display   = 'block';
@@ -4438,7 +4654,7 @@ async function getStatsPartita() {
         if (squadra && squadra.trim()) { const sq = squadra.trim(); pron[i][sq] = (pron[i][sq] || 0) + 1; }
       });
     });
-    statsPartitaCache = { totale: tot, pick, pron };
+    statsPartitaCache = { totale: tot, pick, pron, ts: Date.now() };
   } catch (e) {
     statsPartitaCache = null;
   }
@@ -4453,9 +4669,10 @@ async function caricaStatsPartita() {
 }
 
 /* ════════════════════════════════════════════
-   PANNELLO PERCENTUALI DI VOTO DELLA GIORNATA
-   Mostra, sia prima sia dopo aver votato, quanto è stato
-   scelto ogni giocatore e come si stanno orientando i pronostici.
+   EXIT POLL — percentuali di voto della giornata
+   Sempre visibile sotto il form: colonne per i tre giocatori più
+   schierati, righe sintetiche per gli altri, "referendum" per i pronostici.
+   Le colonne e le barre usano tutte la stessa scala (il più scelto = 100%).
 ════════════════════════════════════════════ */
 function renderPercentuali() {
   const card = document.getElementById('pctCard');
@@ -4465,77 +4682,94 @@ function renderPercentuali() {
 
   const st  = statsPartitaCache;
   const tot = (st && st.totale) || 0;
+  if (!tot) { card.style.display = 'none'; return; }   // nessun voto ancora: niente barre vuote
 
-  if (!tot) {
-    // nessun voto ancora: il pannello resta nascosto per non mostrare barre vuote
-    card.style.display = 'none';
-    return;
+  // testata: LIVE finché si vota, poi risultato finale
+  const live = document.getElementById('epLive');
+  if (live) {
+    live.className = 'ep-live' + (votingClosed ? ' off' : '');
+    live.innerHTML = '<i></i>' + (votingClosed ? 'CHIUSO' : 'LIVE');
   }
+  const tit = document.getElementById('epTitle');
+  if (tit) tit.textContent = votingClosed ? 'VOTO FINALE' : 'EXIT POLL';
+  const mt = document.getElementById('epMatch');
+  if (mt) mt.textContent = (matchTeams && matchTeams.casa) ? (matchTeams.casa.nome + ' · ' + matchTeams.trasferta.nome) : '';
 
   if (sub) {
-    sub.innerHTML = `Su <b>${tot}</b> ${tot === 1 ? 'votante' : 'votanti'} di questa giornata` +
-      (matchTeams && matchTeams.casa ? ` · ${matchTeams.casa.nome} vs ${matchTeams.trasferta.nome}` : '');
+    const ora = new Date(st.ts || Date.now()).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' });
+    sub.innerHTML = `<b>${tot}</b><span>${tot === 1 ? 'votante' : 'votanti'} · aggiornato alle ${ora}</span>`;
   }
+
+  const cog = n => { const w = String(n || '').trim().split(/\s+/); return w[w.length - 1] || ''; };
+  const ranked = players
+    .map(p => ({ p, cnt: st.pick[p.name] || 0 }))
+    .map(x => ({ ...x, pct: Math.round(x.cnt / tot * 100) }))
+    .sort((a, b) => b.cnt - a.cnt);
+  const maxPct = Math.max(1, ranked.length ? ranked[0].pct : 1);
+  const tip = x => `${x.p.name}: schierato da ${x.cnt} votanti su ${tot} (${x.pct}%)`;
+  const foto = (x, cls) => x.p.photo
+    ? `<img class="${cls}" src="${x.p.photo}" alt="" loading="lazy">`
+    : `<div class="${cls} ini">${initials(x.p.name)}</div>`;
 
   let html = '';
 
-  // ── giocatori, ordinati dal più scelto al meno scelto
-  const ranked = players
-    .map(p => ({ p, cnt: st.pick[p.name] || 0 }))
-    .sort((a, b) => b.cnt - a.cnt);
-
-  html += '<div class="pct-group-l">🏀 Giocatori più scelti</div>';
-  html += ranked.map(x => {
-    const pct   = Math.round(x.cnt / tot * 100);
-    const photo = x.p.photo
-      ? `<img class="pct-ph" src="${x.p.photo}" alt="" loading="lazy">`
-      : `<div class="pct-ph-txt">${initials(x.p.name)}</div>`;
-    return `<div class="pct-row">
-      ${photo}
-      <div class="pct-main">
-        <div class="pct-nm">${x.p.name}</div>
-        <div class="pct-track"><span class="pct-fill" style="width:${pct}%"></span></div>
-      </div>
-      <div class="pct-val">${pct}%</div>
+  // ── i tre più schierati: colonne da exit poll
+  const top3 = ranked.slice(0, 3);
+  html += `<div class="ep-sec"><span class="ep-sec-t">I più schierati</span><span class="ep-sec-r">% dei votanti</span></div>`;
+  html += `<div class="ep-top">` + top3.map((x, i) => {
+    const h = Math.max(8, Math.round(x.pct / maxPct * 118));
+    return `<div class="ep-col" title="${tip(x)}">
+      <div class="ep-col-v">${x.pct}<small>%</small></div>
+      <div class="ep-col-bar" style="height:${h}px;animation-delay:${(i * 0.12).toFixed(2)}s"><span class="ep-col-rk">${i + 1}</span></div>
     </div>`;
-  }).join('');
+  }).join('') + `</div><div class="ep-base"></div>`;
+  html += `<div class="ep-top-wrap">` + top3.map(x => `<div class="ep-col">
+      ${foto(x, 'ep-col-ph')}
+      <div class="ep-col-n">${cog(x.p.name)}</div>
+    </div>`).join('') + `</div>`;
 
-  // ── pronostici: per ogni partita, quota casa contro quota trasferta
+  // ── gli altri: righe compatte, stessa scala delle colonne
+  const rest = ranked.slice(3);
+  if (rest.length) {
+    html += `<div class="ep-rest">` + rest.map(x => `<div class="ep-r" title="${tip(x)}">
+      ${foto(x, 'ep-r-ph')}
+      <div style="min-width:0">
+        <div class="ep-r-n">${cog(x.p.name)}</div>
+        <div class="ep-r-t"><span style="width:${Math.round(x.pct / maxPct * 100)}%"></span></div>
+      </div>
+      <div class="ep-r-v${x.pct === 0 ? ' zero' : ''}">${x.pct}%</div>
+    </div>`).join('') + `</div>`;
+  }
+
+  // ── pronostici: chi vince? casa contro trasferta, come un referendum
   if (pronostici && pronostici.length && st.pron) {
-    html += '<div class="pct-group-l">🎯 Come stanno votando i pronostici</div>';
+    html += `<div class="ep-duels"><div class="ep-sec"><span class="ep-sec-t">Pronostici · chi vince?</span><span class="ep-sec-r">% su chi ha scelto</span></div>`;
     html += pronostici.map((pr, i) => {
-      const conteggi = st.pron[i] || {};
-      const nCasa    = conteggi[pr.casa] || 0;
-      const nTras    = conteggi[pr.trasferta] || 0;
-      const nTot     = nCasa + nTras;
-      if (nTot === 0) {
-        return `<div class="pct-pron">
-          <div class="pct-pron-q">${pr.casa} vs ${pr.trasferta}</div>
-          <div class="pct-empty" style="padding:6px 0">Nessun pronostico ancora inviato</div>
+      const c = st.pron[i] || {};
+      const nC = c[pr.casa] || 0, nT = c[pr.trasferta] || 0, nTot = nC + nT;
+      if (!nTot) {
+        return `<div class="ep-duel">
+          <div class="ep-d-names"><span>${pr.casa}</span><span>${pr.trasferta}</span></div>
+          <div class="ep-d-empty">In attesa dei primi pronostici</div>
         </div>`;
       }
-      const pCasa = Math.round(nCasa / nTot * 100);
-      const pTras = 100 - pCasa;
-      return `<div class="pct-pron">
-        <div class="pct-pron-q">${pr.casa} <span style="color:rgba(192,154,170,0.5)">vs</span> ${pr.trasferta}</div>
-        <div class="pct-row">
+      const pC = Math.round(nC / nTot * 100), pT = 100 - pC;
+      const leadC = pC >= pT, leadT = pT >= pC;
+      return `<div class="ep-duel" title="${pr.casa} ${pC}% (${nC}) · ${pr.trasferta} ${pT}% (${nT})">
+        <div class="ep-d-top">
           ${pronLogoHtml(pr.casa, pr.casaLogo)}
-          <div class="pct-main">
-            <div class="pct-nm">${pr.casa}</div>
-            <div class="pct-track"><span class="pct-fill" style="width:${pCasa}%"></span></div>
-          </div>
-          <div class="pct-val">${pCasa}%</div>
-        </div>
-        <div class="pct-row">
+          <div class="ep-d-v${leadC ? ' lead' : ''}">${pC}<small>%</small></div>
+          <div class="ep-d-mid"></div>
+          <div class="ep-d-v${leadT ? ' lead' : ''}">${pT}<small>%</small></div>
           ${pronLogoHtml(pr.trasferta, pr.trasfertaLogo)}
-          <div class="pct-main">
-            <div class="pct-nm">${pr.trasferta}</div>
-            <div class="pct-track"><span class="pct-fill alt" style="width:${pTras}%"></span></div>
-          </div>
-          <div class="pct-val">${pTras}%</div>
         </div>
+        <div class="ep-d-bar">
+          ${pC ? `<span class="h" style="flex:${pC} 1 0"></span>` : ''}
+          ${pT ? `<span class="a" style="flex:${pT} 1 0;animation-delay:.1s"></span>` : ''}
+        </div>
+        <div class="ep-d-names"><span class="${leadC ? 'lead' : ''}">${pr.casa}</span><span class="${leadT ? 'lead' : ''}" style="text-align:right">${pr.trasferta}</span></div>
       </div>`;
-    }).join('');
+    }).join('') + `</div>`;
   }
 
   box.innerHTML = html;
@@ -4589,8 +4823,8 @@ async function getProfiloData(email) {
     mids.forEach(mid => {
       out.punti += mine[mid].tot; out.bonus += mine[mid].bonus;
       out.trend.push({ mid, match:mine[mid].match, tot:mine[mid].tot });
-      if (!out.migliore || mine[mid].tot > out.migliore.tot) out.migliore = { tot:mine[mid].tot, match:mine[mid].match };
-      if (!out.peggiore || mine[mid].tot < out.peggiore.tot) out.peggiore = { tot:mine[mid].tot, match:mine[mid].match };
+      if (!out.migliore || mine[mid].tot > out.migliore.tot) out.migliore = { tot:mine[mid].tot, match:mine[mid].match, mid };
+      if (!out.peggiore || mine[mid].tot < out.peggiore.tot) out.peggiore = { tot:mine[mid].tot, match:mine[mid].match, mid };
     });
     out.media = out.giornate ? out.punti / out.giornate : 0;
     const all = [...allMids].sort();
@@ -4621,7 +4855,7 @@ async function getProfiloData(email) {
     const rows = parseCSV(await (await fetch(noCache(CSV_VOTI))).text()).slice(1);
     const esiti = (typeof getEsitiPronostici === 'function') ? getEsitiPronostici() : {};
     const valMap = {}; ((typeof getValutazioniData === 'function' ? getValutazioniData() : []) || []).forEach(m => valMap[m.matchId] = m.vals || {});
-    const cnt = {};
+    const cnt = {}, ptsBy = {}, teamCnt = {};
     rows.forEach(r => {
       if ((r[3]||'').toLowerCase().trim() !== e) return;
       if (!out.nome) out.nome = (r[1]||'').trim();
@@ -4629,20 +4863,31 @@ async function getProfiloData(email) {
       [r[7],r[8],r[9]].forEach(n => {
         if (n && n.trim()) {
           const nn = n.trim(); cnt[nn] = (cnt[nn]||0)+1;
-          // giocatore sfortunato: valutazione più bassa presa
+          // giocatore sfortunato: valutazione più bassa presa · punti portati da ciascun giocatore
           const p = players.find(x => x.name === nn);
           if (p && valMap[mid] && valMap[mid][p.id] !== undefined) {
             const v = parseFloat(valMap[mid][p.id]);
-            if (!isNaN(v) && (out.sfortunato === null || v < out.sfortunato.val)) out.sfortunato = { name:nn, val:v };
+            if (!isNaN(v)) {
+              ptsBy[nn] = (ptsBy[nn]||0) + v;
+              if (out.sfortunato === null || v < out.sfortunato.val) out.sfortunato = { name:nn, val:v };
+            }
           }
         }
       });
+      // squadra più scelta nei pronostici (per il Wrapped)
+      [r[11],r[12],r[13]].forEach(t => { const tt = (t||'').trim(); if (isSquadraVera(tt)) teamCnt[tt] = (teamCnt[tt]||0)+1; });
       // pronostici azzeccati
       const es = esiti[mid];
       if (es) { [r[11],r[12],r[13]].forEach((pick,i) => { const pid='p'+(i+1); const w=es[pid]; if (w){ out.pronTot++; if ((pick||'').trim()===w) out.pronCorretti++; } }); }
     });
-    let best=null, bc=0; Object.entries(cnt).forEach(([n,c]) => { if (c > bc) { bc=c; best=n; } });
-    if (best) out.giocatoreTop = { name:best, volte:bc };
+    // i tre più schierati (a parità di scelte, conta chi ha portato più punti)
+    out.topGiocatori = Object.entries(cnt)
+      .sort((a, b) => (b[1] - a[1]) || ((ptsBy[b[0]]||0) - (ptsBy[a[0]]||0)))
+      .slice(0, 3)
+      .map(([name, volte]) => ({ name, volte, punti: ptsBy[name] || 0 }));
+    if (out.topGiocatori.length) out.giocatoreTop = out.topGiocatori[0];
+    const sq = Object.entries(teamCnt).sort((a, b) => b[1] - a[1])[0];
+    if (sq) out.squadraTop = { name: sq[0], volte: sq[1] };
     if (out.pronTot > 0) out.pronPct = Math.round(out.pronCorretti / out.pronTot * 100);
   } catch (err) {}
   return out;
@@ -4714,44 +4959,574 @@ async function renderMuro() {
   } catch (e) {}
 }
 
-// WRAPPED: card riassuntiva condivisibile
-function generaWrapped() {
-  if (typeof html2canvas === 'undefined') { alert('Attendi un istante e riprova.'); return Promise.reject(); }
-  const d = window._profilo; if (!d) return Promise.reject();
-  const stat = (v, l) => `<div style="flex:1;background:rgba(255,255,255,0.05);border:1px solid rgba(232,169,187,0.18);border-radius:20px;padding:22px 10px;text-align:center"><div style="font-family:'Anton',sans-serif;font-size:52px;line-height:1;color:#FFD1DE">${v}</div><div style="font-family:'Oswald',sans-serif;font-size:22px;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,0.55);margin-top:8px">${l}</div></div>`;
-  const riga = (l, v) => `<div style="display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,0.05);border:1px solid rgba(232,169,187,0.15);border-radius:18px;padding:20px 30px;margin-bottom:14px"><span style="font-family:'Oswald',sans-serif;font-size:30px;color:rgba(255,255,255,0.7);text-transform:uppercase;letter-spacing:1px">${l}</span><span style="font-family:'Oswald',sans-serif;font-size:34px;font-weight:700;color:#FFD1DE;text-transform:uppercase;text-align:right">${v}</span></div>`;
-  const el = document.createElement('div');
-  el.style.cssText = 'position:fixed;left:-99999px;top:0;width:1080px;box-sizing:border-box';
-  el.innerHTML = `<div style="width:1080px;background:radial-gradient(circle at 50% 6%,#5a1228 0%,#2d0a18 55%,#1A0008 100%);font-family:'Inter',Arial,sans-serif;box-sizing:border-box;padding:66px 58px 56px;color:#fff;position:relative">
-    <div style="display:flex;align-items:center;justify-content:center;gap:15px;margin-bottom:8px">
-      <img src="icon-192.png" style="width:64px;height:64px;border-radius:15px" onerror="this.style.display='none'">
-      <span style="font-family:'Anton',sans-serif;font-size:40px;color:#E8567E;letter-spacing:1px">FANTALIBERTAS</span>
-    </div>
-    <div style="text-align:center;font-family:'Anton',sans-serif;font-size:88px;line-height:.95;background:linear-gradient(180deg,#f7d774,#c99a3a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:6px">WRAPPED</div>
-    <div style="text-align:center;font-family:'Oswald',sans-serif;font-size:32px;text-transform:uppercase;letter-spacing:3px;color:rgba(255,255,255,0.75);margin-bottom:40px">${d.nome || 'Tifoso'}</div>
-    ${d.pos ? `<div style="text-align:center;background:linear-gradient(135deg,rgba(247,215,116,0.18),rgba(139,13,47,0.25));border:1px solid rgba(247,215,116,0.4);border-radius:26px;padding:26px 20px;margin-bottom:20px"><div style="font-family:'Oswald',sans-serif;font-size:26px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,0.6)">Posizione finale</div><div style="font-family:'Anton',sans-serif;font-size:150px;line-height:1;background:linear-gradient(180deg,#fff8e0,#e8c063);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">${d.pos}°</div><div style="font-family:'Oswald',sans-serif;font-size:26px;color:rgba(255,255,255,0.55)">su ${d.suTotale} tifosi amaranto</div></div>` : ''}
-    <div style="display:flex;gap:14px;margin-bottom:20px">${stat(Number(d.punti).toFixed(0), 'Punti')}${stat(d.giornate, 'Giornate')}${stat(Number(d.media).toFixed(1), 'Media')}</div>
-    ${d.migliore ? riga('Miglior giornata', Number(d.migliore.tot).toFixed(1) + ' pt') : ''}
-    ${d.giocatoreTop ? riga('Il tuo pupillo', d.giocatoreTop.name) : ''}
-    <div style="text-align:center;font-family:'Oswald',sans-serif;font-size:26px;color:rgba(255,255,255,0.4);margin-top:38px;letter-spacing:1px">libertassini.github.io/fantalibertas</div>
-  </div>`;
-  document.body.appendChild(el);
-  return preloadImg('icon-192.png')
-    .then(() => html2canvas(el, { backgroundColor:'#1A0008', width:1080, windowWidth:1080, scale:1, useCORS:true, logging:false }))
-    .then(c => { el.remove(); return c; }).catch(e => { el.remove(); throw e; });
+
+/* ════════════════════════════════════════════
+   FANTALIBERTAS WRAPPED (stile Spotify)
+   - storie a tutto schermo con barre di avanzamento
+   - tap a destra/sinistra per andare avanti/indietro, tieni premuto per fermare
+   - ogni storia si può condividere; l'ultima è la card riassuntiva
+   Le storie sono disegnate a 360×640 e scalate allo schermo;
+   per l'immagine vengono ridisegnate a 1080×1920 (formato storie Instagram).
+════════════════════════════════════════════ */
+const WR = { d:null, slides:[], idx:0, imgOk:{}, files:{}, busy:{}, open:false,
+             elapsed:0, last:null, paused:false, raf:0, dur:6500, downAt:0, downX:0, downY:0 };
+const WR_URL = 'libertassini.github.io/fantalibertas';
+
+function wrEsc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+}
+function wrStagione() {
+  const n = new Date();
+  const y = n.getMonth() >= 7 ? n.getFullYear() : n.getFullYear() - 1; // la stagione parte ad agosto
+  return y + '/' + String(y + 1).slice(-2);
+}
+function wrN(v, dec) {
+  const x = Number(v) || 0;
+  return x.toLocaleString('it-IT', { minimumFractionDigits: dec || 0, maximumFractionDigits: dec || 0 });
+}
+function wrSplitNome(n) {
+  const w = String(n || '').trim().split(/\s+/);
+  return { first: w.slice(0, -1).join(' '), last: w[w.length - 1] || '' };
+}
+function wrDataMid(mid) {
+  const m = String(mid || '').match(/^(\d{4})(\d{2})(\d{2})$/);
+  if (!m) return '';
+  const d = new Date(+m[1], +m[2] - 1, +m[3]);
+  return d.toLocaleDateString('it-IT', { day: 'numeric', month: 'long' });
+}
+function wrHaDati(d) { return !!(d && d.giornate > 0); }
+function wrUltima() { return Math.max(0, WR.slides.length - 1); }
+
+// controlla che un'immagine esista davvero (le mancanti diventano iniziali)
+function wrCheckImg(src) {
+  return new Promise(res => {
+    if (!src) return res(false);
+    const i = new Image();
+    const t = setTimeout(() => res(false), 4000);
+    i.onload  = () => { clearTimeout(t); res(i.naturalWidth > 0); };
+    i.onerror = () => { clearTimeout(t); res(false); };
+    i.src = src;
+  });
 }
 
-function condividiWrapped() {
-  const testo = 'Il mio FantaLibertas Wrapped! 🎁🏀 ' + (window._profilo && window._profilo.pos ? `${window._profilo.pos}° posto! ` : '') + 'Gioca anche tu: https://libertassini.github.io/fantalibertas';
-  generaWrapped().then(canvas => {
-    canvas.toBlob(blob => {
-      const file = new File([blob], 'FantaLibertas_Wrapped.png', { type: 'image/png' });
-      if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        navigator.share({ files: [file], text: testo }).catch(err => { if (err && err.name !== 'AbortError') _dlBlob(blob); });
-      } else { _dlBlob(blob); }
-    }, 'image/png');
-  }).catch(() => {});
+// raccoglie immagini e font, poi costruisce le storie
+async function wrPrepare(d) {
+  WR.d = d; WR.files = {}; WR.busy = {};
+  const urls = new Set();
+  const addP = nome => { const p = players.find(x => x.name === nome); if (p && p.photo) urls.add(p.photo); };
+  (d.topGiocatori || []).forEach(g => addP(g.name));
+  if (d.sfortunato) addP(d.sfortunato.name);
+  const squadre = ['Libertas Livorno'];
+  [d.migliore, d.peggiore].forEach(m => { if (m && m.match) m.match.split(/\s+vs\s+/i).forEach(s => squadre.push(s)); });
+  if (d.squadraTop) squadre.push(d.squadraTop.name);
+  squadre.forEach(s => { const u = logoSquadra(s); if (u) urls.add(u); });
+  const nuove = [...urls].filter(u => !(u in WR.imgOk));
+  await Promise.all(nuove.map(u => wrCheckImg(u).then(ok => { WR.imgOk[u] = ok; })));
+  if (document.fonts && document.fonts.load) {
+    await Promise.all(['Anton', 'Oswald', 'Teko', 'Inter'].map(f => document.fonts.load('40px "' + f + '"').catch(() => {})));
+  }
+  WR.slides = wrBuildSlides(d);
 }
+
+// ── pezzi grafici riutilizzati nelle storie ──
+function wrImg(u) { return (u && WR.imgOk[u]) ? u : ''; }
+function wrFoto(nome, w, h, style, cls) {
+  const p = players.find(x => x.name === nome);
+  const u = wrImg(p && p.photo);
+  return u
+    ? `<div class="wr-ph ${cls || ''}" style="width:${w}px;height:${h}px;background-image:url('${u}');${style || ''}"></div>`
+    : `<div class="wr-ph wr-ini ${cls || ''}" style="width:${w}px;height:${h}px;font-size:${Math.round(h * 0.36)}px;${style || ''}">${initials(nome)}</div>`;
+}
+function wrLogo(squadra, size, style) {
+  const u = wrImg(logoSquadra(squadra));
+  return u
+    ? `<div class="wr-logo" style="width:${size}px;height:${size}px;background-image:url('${u}');${style || ''}"></div>`
+    : `<div class="wr-logo wr-ini" style="width:${size}px;height:${size}px;font-size:${Math.round(size * 0.34)}px;${style || ''}">${initials(squadra)}</div>`;
+}
+const wrBrand = col => `<div class="wr-brand" style="color:${col}">FantaLibertas Wrapped · ${wrStagione()}</div>`;
+const wrUrl   = col => `<div class="wr-url" style="color:${col}">${WR_URL}</div>`;
+
+function wrBuildSlides(d) {
+  const S = [];
+  const nome = wrEsc((d.nome || 'Tifoso').split(' ')[0]);
+
+  // 1 · COPERTINA
+  S.push({ id:'cover', html:`<div class="wr-s" style="background:#8B0D2F">
+    <div class="wr-shape" style="width:560px;height:560px;left:-190px;top:-170px;background:#A3123A"></div>
+    <div class="wr-shape" style="width:380px;height:380px;left:-100px;top:-80px;background:#C81A3F;animation-delay:-2s"></div>
+    <div class="wr-shape" style="width:280px;height:280px;right:-150px;top:150px;background:#E8567E;animation-delay:-4s"></div>
+    <div class="wr-shape" style="width:130px;height:130px;right:46px;top:96px;border:2px solid #FFF4E8;animation-delay:-6s"></div>
+    ${wrBrand('#FFF4E8')}
+    <div class="wr-az" style="--d:.1s;position:absolute;left:24px;top:96px">${wrLogo('Libertas Livorno', 92, 'box-shadow:0 10px 30px rgba(0,0,0,0.35)')}</div>
+    <div style="position:absolute;left:24px;right:24px;bottom:78px">
+      <div class="wr-k wr-a" style="--d:.25s;color:#F7D774;font-size:14px;font-weight:700;letter-spacing:3px;text-transform:uppercase">Stagione ${wrStagione()}</div>
+      <div class="wr-big wr-a" style="--d:.4s;font-size:58px;color:#FFD1DE;margin-top:10px">IL TUO</div>
+      <div class="wr-big wr-a" style="--d:.5s;font-size:92px;color:#FFF4E8">WRAPPED</div>
+      <div class="wr-k wr-a" style="--d:.7s;font-size:21px;margin-top:18px">Ciao <b>${nome}</b>,</div>
+      <div class="wr-a" style="--d:.8s;font-size:14.5px;line-height:1.45;color:rgba(255,244,232,0.88);margin-top:4px">questa è la tua stagione amaranto, giornata dopo giornata.</div>
+    </div>
+    ${wrUrl('#FFF4E8')}
+  </div>` });
+
+  // 2 · GIORNATE + ANDAMENTO
+  {
+    const tr = (d.trend || []).slice(-18);
+    const n = tr.length, gap = 4, W = 312;
+    const bw = n ? Math.max(6, (W - gap * (n - 1)) / n) : 0;
+    const maxT = Math.max(1, ...tr.map(t => t.tot));
+    const bestI = tr.reduce((bi, t, i, a) => (t.tot > a[bi].tot ? i : bi), 0);
+    const bars = tr.map((t, i) => {
+      const h = Math.max(5, Math.round(Math.max(0, t.tot) / maxT * 110));
+      const best = i === bestI;
+      return `<div class="wr-bar-g" style="--d:${(0.5 + i * 0.04).toFixed(2)}s;position:absolute;bottom:0;left:${(i * (bw + gap)).toFixed(1)}px;width:${bw.toFixed(1)}px;height:${h}px;border-radius:3px 3px 0 0;background:${best ? '#F7D774' : '#FFF4E8'}"></div>`
+        + (best ? `<div style="position:absolute;bottom:${h + 6}px;left:${(i * (bw + gap) + bw / 2 - 30).toFixed(1)}px;width:60px;text-align:center;font-family:'Teko';font-weight:600;font-size:22px;line-height:1;color:#F7D774">${wrN(t.tot, 1)}</div>` : '');
+    }).join('');
+    S.push({ id:'giornate', html:`<div class="wr-s" style="background:#F7D774;color:#2D0014">
+      <div class="wr-shape" style="width:260px;height:260px;right:-90px;top:-70px;background:#F2C94C"></div>
+      ${wrBrand('#8B0D2F')}
+      <div class="wr-k wr-a" style="--d:.1s;position:absolute;left:24px;right:24px;top:84px;font-size:20px">Quest'anno sei sceso in campo</div>
+      <div class="wr-big wr-az" style="--d:.25s;position:absolute;left:18px;top:112px;font-size:200px;color:#8B0D2F" data-count="${d.giornate}">${d.giornate}</div>
+      <div class="wr-big wr-a" style="--d:.4s;position:absolute;left:24px;top:290px;font-size:50px;color:#2D0014">${d.giornate === 1 ? 'GIORNATA' : 'GIORNATE'}</div>
+      ${d.streak > 1 ? `<div class="wr-ap" style="--d:.6s;position:absolute;left:24px;top:352px;background:#2D0014;color:#F7D774;border-radius:22px;padding:8px 16px;font-family:'Oswald';font-size:15px;font-weight:700;letter-spacing:.6px;text-transform:uppercase">🔥 ${d.streak} di fila, senza saltarne una</div>` : ''}
+      <div style="position:absolute;left:0;right:0;bottom:0;height:246px;background:#8B0D2F;border-radius:34px 34px 0 0"></div>
+      <div class="wr-a" style="--d:.45s;position:absolute;left:24px;bottom:210px;font-family:'Oswald';font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#FFD1DE">I tuoi punti, giornata per giornata</div>
+      <div style="position:absolute;left:24px;bottom:72px;width:312px;height:124px">${bars}</div>
+      ${wrUrl('#FFD1DE')}
+    </div>` });
+  }
+
+  // 3 · IL PUPILLO
+  const top = d.topGiocatori || [];
+  if (top.length) {
+    const g = top[0], sn = wrSplitNome(g.name);
+    S.push({ id:'pupillo', html:`<div class="wr-s" style="background:#1A0008">
+      <div class="wr-shape" style="width:420px;height:420px;left:-30px;top:70px;background:#2D0014"></div>
+      <div class="wr-shape" style="width:316px;height:316px;left:22px;top:122px;border:2px solid rgba(232,86,126,0.45)"></div>
+      <div class="wr-shape" style="width:280px;height:280px;left:40px;top:140px;border:3px solid #E8567E;animation-delay:-3s"></div>
+      ${wrBrand('#E8567E')}
+      <div class="wr-k wr-a" style="--d:.1s;position:absolute;left:24px;top:84px;color:#E8567E;font-size:20px">Il tuo pupillo, senza discussioni</div>
+      <div class="wr-az" style="--d:.25s;position:absolute;left:62px;top:162px">${wrFoto(g.name, 236, 236, 'border-radius:50%;border:6px solid #FFF4E8;box-shadow:0 18px 50px rgba(0,0,0,0.55)')}</div>
+      <div style="position:absolute;left:24px;right:24px;top:400px;text-align:center">
+        <div class="wr-k wr-a" style="--d:.45s;font-size:18px;color:rgba(255,244,232,0.8)">${wrEsc(sn.first)}</div>
+        <div class="wr-big wr-a" style="--d:.55s;font-size:${sn.last.length > 9 ? 46 : 58}px;color:#FFF4E8;margin-top:2px;text-transform:uppercase">${wrEsc(sn.last)}</div>
+      </div>
+      <div class="wr-a" style="--d:.75s;position:absolute;left:24px;right:24px;top:484px;display:flex;gap:10px">
+        <div style="flex:1;background:#8B0D2F;border-radius:16px;padding:12px 10px;text-align:center">
+          <div class="wr-num" style="font-size:44px;color:#FFF4E8" data-count="${g.volte}">${g.volte}</div>
+          <div style="font-size:11px;color:#FFD1DE;margin-top:2px">volte in formazione</div>
+        </div>
+        <div style="flex:1;background:#E8567E;border-radius:16px;padding:12px 10px;text-align:center;color:#1A0008">
+          <div class="wr-num" style="font-size:44px">${g.punti >= 0 ? '+' : ''}${wrN(g.punti, 0)}</div>
+          <div style="font-size:11px;margin-top:2px;font-weight:600">punti che ti ha portato</div>
+        </div>
+      </div>
+      ${wrUrl('#E8567E')}
+    </div>` });
+  }
+
+  // 4 · TOP 3
+  if (top.length >= 2) {
+    const rows = top.slice(0, 3).map((g, i) => {
+      const sn = wrSplitNome(g.name);
+      return `<div class="wr-a" style="--d:${(0.35 + i * 0.15).toFixed(2)}s;position:absolute;left:24px;right:24px;top:${226 + i * 108}px;display:flex;align-items:center;gap:14px">
+        <div class="wr-big" style="font-size:62px;width:38px;color:#1A0008">${i + 1}</div>
+        ${wrFoto(g.name, 84, 84, 'border-radius:14px;flex:0 0 auto;box-shadow:0 8px 20px rgba(26,0,8,0.3)')}
+        <div style="min-width:0">
+          <div style="font-family:'Oswald';font-size:13px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:#4a0a1e">${wrEsc(sn.first)}</div>
+          <div class="wr-big" style="font-size:31px;color:#1A0008;text-transform:uppercase">${wrEsc(sn.last)}</div>
+          <div style="font-size:12px;color:#2D0014;margin-top:4px;font-weight:500">${g.volte} ${g.volte === 1 ? 'volta' : 'volte'} · ${g.punti >= 0 ? '+' : ''}${wrN(g.punti, 0)} pt</div>
+        </div>
+      </div>`;
+    }).join('');
+    S.push({ id:'top3', html:`<div class="wr-s" style="background:#E8567E;color:#1A0008">
+      <div class="wr-shape" style="width:300px;height:300px;right:-120px;top:-60px;background:#F07A9A"></div>
+      <div class="wr-shape" style="width:200px;height:200px;left:-80px;bottom:-60px;background:#D63E68;animation-delay:-3s"></div>
+      ${wrBrand('#1A0008')}
+      <div class="wr-k wr-a" style="--d:.1s;position:absolute;left:24px;top:84px;font-size:20px">I titolari fissi della tua stagione</div>
+      <div class="wr-big wr-a" style="--d:.2s;position:absolute;left:24px;top:120px;font-size:84px;color:#1A0008">TOP 3</div>
+      ${rows}
+      ${wrUrl('#1A0008')}
+    </div>` });
+  }
+
+  // 5 · LA NOTTE MAGICA
+  if (d.migliore) {
+    const sq = (d.migliore.match || '').split(/\s+vs\s+/i);
+    const casa = sq[0] || 'Libertas Livorno', tras = sq[1] || '';
+    const quando = wrDataMid(d.migliore.mid);
+    const peg = (d.peggiore && d.giornate > 1 && d.peggiore.mid !== d.migliore.mid) ? d.peggiore : null;
+    S.push({ id:'notte', html:`<div class="wr-s" style="background:#2D0014">
+      <div style="position:absolute;left:-80px;top:120px;width:560px;height:46px;background:rgba(200,26,63,0.35);transform:rotate(-24deg)"></div>
+      <div style="position:absolute;left:-80px;top:220px;width:560px;height:18px;background:rgba(232,86,126,0.3);transform:rotate(-24deg)"></div>
+      <div style="position:absolute;left:-80px;top:470px;width:560px;height:70px;background:rgba(139,13,47,0.5);transform:rotate(-24deg)"></div>
+      ${wrBrand('#F7D774')}
+      <div class="wr-k wr-a" style="--d:.1s;position:absolute;left:24px;top:84px;color:#F7D774;font-size:20px">La tua notte magica</div>
+      <div class="wr-az" style="--d:.25s;position:absolute;left:0;right:0;top:136px;display:flex;align-items:center;justify-content:center;gap:16px">
+        ${wrLogo(casa, 92, 'box-shadow:0 10px 26px rgba(0,0,0,0.45)')}
+        <div class="wr-big" style="font-size:30px;color:#E8567E">VS</div>
+        ${tras ? wrLogo(tras, 92, 'box-shadow:0 10px 26px rgba(0,0,0,0.45)') : ''}
+      </div>
+      <div class="wr-a" style="--d:.4s;position:absolute;left:24px;right:24px;top:246px;text-align:center;font-family:'Oswald';font-size:14px;font-weight:500;letter-spacing:.4px;color:rgba(255,244,232,0.85)">${wrEsc(d.migliore.match || '')}${quando ? '<br><span style="color:rgba(255,209,222,0.6);font-size:12px">' + quando + '</span>' : ''}</div>
+      <div class="wr-big wr-az" style="--d:.55s;position:absolute;left:0;right:0;top:316px;text-align:center;font-size:150px;color:#F7D774">${wrN(d.migliore.tot, 1)}</div>
+      <div class="wr-a" style="--d:.7s;position:absolute;left:0;right:0;top:450px;text-align:center;font-family:'Oswald';font-size:15px;font-weight:700;letter-spacing:7px;color:#FFF4E8">PUNTI IN UNA SERA</div>
+      ${peg ? `<div class="wr-a" style="--d:.9s;position:absolute;left:24px;right:24px;top:510px;display:flex;align-items:center;gap:12px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,209,222,0.2);border-radius:14px;padding:10px 14px">
+        <div style="font-size:22px">🫣</div>
+        <div style="font-size:12px;line-height:1.4;color:rgba(255,244,232,0.85)">E la serata no? <b style="color:#fff">${wrN(peg.tot, 1)} pt</b><br><span style="opacity:.7">${wrEsc(peg.match || '')}</span></div>
+      </div>` : ''}
+      ${wrUrl('#FFD1DE')}
+    </div>` });
+  }
+
+  // 6 · PRONOSTICI
+  if (d.pronTot > 0) {
+    const tot = Math.min(d.pronTot, 48), ok = Math.min(d.pronCorretti, tot);
+    const dots = Array.from({ length: tot }, (_, i) => i < ok
+      ? `<span style="display:inline-block;width:18px;height:18px;border-radius:50%;background:#8B0D2F;margin:0 6px 7px 0"></span>`
+      : `<span style="display:inline-block;width:18px;height:18px;border-radius:50%;border:2px solid rgba(139,13,47,0.3);margin:0 6px 7px 0"></span>`).join('');
+    S.push({ id:'pronostici', html:`<div class="wr-s" style="background:#FFF4E8;color:#2D0014">
+      <div class="wr-shape" style="width:240px;height:240px;right:-90px;top:-80px;background:#FFD1DE"></div>
+      ${wrBrand('#8B0D2F')}
+      <div class="wr-k wr-a" style="--d:.1s;position:absolute;left:24px;top:84px;font-size:20px">Il tuo fiuto per i pronostici</div>
+      <div class="wr-big wr-az" style="--d:.25s;position:absolute;left:20px;top:116px;font-size:150px;color:#8B0D2F">${d.pronPct}%</div>
+      <div class="wr-k wr-a" style="--d:.4s;position:absolute;left:24px;right:24px;top:262px;font-size:16px">Ne hai azzeccati <b>${d.pronCorretti}</b> su <b>${d.pronTot}</b></div>
+      <div class="wr-a" style="--d:.55s;position:absolute;left:24px;right:16px;top:300px;line-height:0">${dots}</div>
+      ${d.squadraTop ? `<div class="wr-a" style="--d:.8s;position:absolute;left:24px;right:24px;top:452px;background:#8B0D2F;color:#FFF4E8;border-radius:18px;padding:14px 16px;display:flex;align-items:center;gap:14px">
+        ${wrLogo(d.squadraTop.name, 62, 'flex:0 0 auto')}
+        <div style="min-width:0">
+          <div style="font-size:11px;letter-spacing:.4px;color:#FFD1DE">La squadra in cui hai creduto di più</div>
+          <div style="font-family:'Oswald';font-size:20px;font-weight:700;text-transform:uppercase;line-height:1.15;margin-top:2px">${wrEsc(d.squadraTop.name)}</div>
+          <div style="font-size:11.5px;opacity:.8;margin-top:2px">scelta ${d.squadraTop.volte} ${d.squadraTop.volte === 1 ? 'volta' : 'volte'}</div>
+        </div>
+      </div>` : ''}
+      ${wrUrl('#8B0D2F')}
+    </div>` });
+  }
+
+  // 7 · IL GIOCATORE SFORTUNATO
+  if (d.sfortunato && d.sfortunato.val <= 3) {
+    const sn = wrSplitNome(d.sfortunato.name);
+    S.push({ id:'sfortunato', html:`<div class="wr-s" style="background:#C81A3F">
+      <div class="wr-shape" style="width:360px;height:360px;left:-140px;bottom:-120px;background:#A3123A"></div>
+      <div class="wr-shape" style="width:180px;height:180px;right:-50px;top:120px;background:#E8567E;animation-delay:-3s"></div>
+      ${wrBrand('#FFF4E8')}
+      <div class="wr-k wr-a" style="--d:.1s;position:absolute;left:24px;top:84px;font-size:20px">Ci hai creduto.</div>
+      <div class="wr-big wr-a" style="--d:.2s;position:absolute;left:24px;top:112px;font-size:40px;color:#FFF4E8">LUI, UN PO' MENO.</div>
+      <div class="wr-az" style="--d:.35s;position:absolute;left:72px;top:182px;width:216px;background:#FFF4E8;padding:10px 10px 12px;border-radius:6px;transform:rotate(-5deg);box-shadow:0 18px 40px rgba(0,0,0,0.35)">
+        ${wrFoto(d.sfortunato.name, 196, 204, 'border-radius:3px')}
+        <div class="wr-big" style="font-size:24px;color:#8B0D2F;text-align:center;margin-top:9px;text-transform:uppercase">${wrEsc(sn.last)}</div>
+      </div>
+      <div class="wr-a" style="--d:.6s;position:absolute;left:24px;right:24px;top:476px;text-align:center">
+        <div style="font-size:13px;color:rgba(255,244,232,0.85)">la valutazione più bassa che ti ha rifilato</div>
+        <div class="wr-big" style="font-size:78px;color:#FFF4E8;margin-top:6px">${wrN(d.sfortunato.val, 0)}</div>
+      </div>
+      ${wrUrl('#FFF4E8')}
+    </div>` });
+  }
+
+  // 8 · CLASSIFICA
+  if (d.pos) {
+    const pct = d.suTotale ? Math.max(1, Math.ceil(d.pos / d.suTotale * 100)) : null;
+    const box = (v, l) => `<div style="flex:1;background:rgba(255,244,232,0.1);border:1px solid rgba(255,209,222,0.25);border-radius:14px;padding:11px 6px;text-align:center"><div class="wr-num" style="font-size:34px;color:#FFF4E8">${v}</div><div style="font-size:10.5px;color:#FFD1DE;margin-top:2px">${l}</div></div>`;
+    S.push({ id:'classifica', html:`<div class="wr-s" style="background:#8B0D2F">
+      <div class="wr-shape" style="width:460px;height:460px;right:-200px;top:40px;background:#A3123A"></div>
+      <div class="wr-shape" style="width:120px;height:120px;left:200px;top:330px;background:#F7D774;animation-delay:-2s"></div>
+      ${wrBrand('#FFF4E8')}
+      <div class="wr-k wr-a" style="--d:.1s;position:absolute;left:24px;top:84px;font-size:20px">Dopo ${d.giornate} ${d.giornate === 1 ? 'giornata' : 'giornate'} sei</div>
+      <div class="wr-big wr-az" style="--d:.25s;position:absolute;left:14px;top:112px;font-size:210px;color:#FFF4E8">${d.pos}°</div>
+      <div class="wr-k wr-a" style="--d:.4s;position:absolute;left:24px;top:318px;font-size:19px">su ${d.suTotale} tifosi amaranto</div>
+      ${pct !== null && pct <= 50 ? `<div class="wr-ap" style="--d:.6s;position:absolute;left:24px;top:362px;background:#F7D774;color:#1A0008;border-radius:10px;padding:6px 14px 3px;transform:rotate(-4deg);font-family:'Anton';font-size:30px;letter-spacing:.5px">TOP ${pct}%</div>` : ''}
+      <div class="wr-a" style="--d:.8s;position:absolute;left:24px;right:24px;top:470px;display:flex;gap:8px">
+        ${d.bestPos ? box(d.bestPos + '°', 'miglior posizione') : ''}
+        ${box(wrN(d.punti, 1), 'punti totali')}
+        ${box(wrN(d.media, 1), 'media a giornata')}
+      </div>
+      ${wrUrl('#FFF4E8')}
+    </div>` });
+  }
+
+  // 9 · CARD RIASSUNTIVA (quella da condividere)
+  {
+    const g = top[0];
+    const nomeFull = wrEsc(d.nome || 'Tifoso');
+    const riga = (l, v) => `<div style="margin-bottom:10px"><div style="font-size:9.5px;letter-spacing:1.2px;text-transform:uppercase;color:#E8567E">${l}</div><div style="font-family:'Oswald';font-size:19px;font-weight:700;line-height:1.15;color:#FFF4E8">${v}</div></div>`;
+    S.push({ id:'riepilogo', html:`<div class="wr-s" style="background:#1A0008">
+      <div style="position:absolute;left:0;right:0;top:0;height:266px;background:#8B0D2F;overflow:hidden">
+        <div class="wr-shape" style="width:420px;height:420px;left:-160px;top:-180px;background:#A3123A"></div>
+        <div class="wr-shape" style="width:260px;height:260px;right:-110px;bottom:-130px;background:#C81A3F;animation-delay:-3s"></div>
+      </div>
+      ${wrBrand('#FFF4E8')}
+      <div class="wr-az" style="--d:.1s;position:absolute;left:100px;top:64px">${g ? wrFoto(g.name, 160, 160, 'border-radius:50%;border:5px solid #FFF4E8;box-shadow:0 14px 36px rgba(0,0,0,0.45)') : wrLogo('Libertas Livorno', 160)}</div>
+      <div class="wr-az" style="--d:.2s;position:absolute;left:236px;top:176px">${wrLogo('Libertas Livorno', 58, 'border:3px solid #8B0D2F')}</div>
+      <div class="wr-big wr-a" style="--d:.3s;position:absolute;left:24px;right:24px;top:284px;font-size:${nomeFull.length > 18 ? 28 : 36}px;color:#FFF4E8;text-transform:uppercase;line-height:1">${nomeFull}</div>
+      <div class="wr-a" style="--d:.45s;position:absolute;left:24px;top:338px;width:150px">
+        <div style="font-size:9.5px;letter-spacing:1.2px;text-transform:uppercase;color:#E8567E;margin-bottom:6px">I miei titolari</div>
+        ${top.slice(0, 3).map((x, i) => `<div style="display:flex;align-items:baseline;gap:8px;margin-bottom:8px"><span style="font-family:'Anton';font-size:20px;color:#F7D774">${i + 1}</span><span style="font-family:'Oswald';font-size:17px;font-weight:700;color:#FFF4E8;text-transform:uppercase">${wrEsc(wrSplitNome(x.name).last)}</span></div>`).join('') || '<div style="font-size:12px;opacity:.6">—</div>'}
+      </div>
+      <div class="wr-a" style="--d:.55s;position:absolute;left:186px;top:338px;width:150px">
+        ${d.pos ? riga('Posizione', d.pos + '° su ' + d.suTotale) : ''}
+        ${riga('Punti', wrN(d.punti, 1))}
+        ${d.pronTot > 0 ? riga('Pronostici ok', d.pronPct + '%') : ''}
+        ${d.migliore ? riga('Notte top', wrN(d.migliore.tot, 1) + ' pt') : riga('Giornate', d.giornate)}
+      </div>
+      <div style="position:absolute;left:0;right:0;bottom:0;height:54px;background:#F7D774;display:flex;align-items:center;justify-content:center;gap:8px">
+        <span style="font-family:'Anton';font-size:16px;letter-spacing:.6px;color:#1A0008">GIOCA ANCHE TU</span>
+        <span style="font-family:'Oswald';font-size:12px;font-weight:600;letter-spacing:.8px;color:#8B0D2F">${WR_URL.toUpperCase()}</span>
+      </div>
+    </div>` });
+  }
+  return S;
+}
+
+/* ── lettore di storie ── */
+function wrLayout() {
+  const stage = document.getElementById('wrStage');
+  const sc = document.getElementById('wrScaler');
+  if (!stage || !sc) return;
+  const vw = window.innerWidth, vh = window.innerHeight;
+  const framed = vw >= 600;
+  let h = framed ? vh * 0.92 : vh, w = h * 9 / 16;
+  if (w > vw) { w = vw; h = w * 16 / 9; }
+  stage.style.width = Math.round(w) + 'px';
+  stage.style.height = Math.round(h) + 'px';
+  stage.classList.toggle('framed', framed);
+  WR.scale = w / 360;
+  sc.style.transform = 'scale(' + WR.scale + ')';
+}
+
+function wrOpen(start) {
+  if (!WR.slides.length) return;
+  const ov = document.getElementById('wrOv');
+  if (!ov) return;
+  WR.open = true;
+  ov.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  document.getElementById('wrBars').innerHTML = WR.slides.map(() => '<div class="wr-bar"><i></i></div>').join('');
+  wrLayout();
+  wrGo(start || 0);
+  cancelAnimationFrame(WR.raf);
+  WR.last = null;
+  WR.raf = requestAnimationFrame(wrTick);
+}
+
+function wrClose() {
+  WR.open = false;
+  cancelAnimationFrame(WR.raf);
+  const ov = document.getElementById('wrOv');
+  if (ov) ov.classList.remove('open');
+  document.body.style.overflow = '';
+  const sc = document.getElementById('wrScaler');
+  if (sc) sc.innerHTML = '';
+}
+
+function wrGo(i) {
+  if (i < 0) i = 0;
+  if (i >= WR.slides.length) { wrClose(); return; }
+  WR.idx = i; WR.elapsed = 0; WR.paused = false;
+  const sc = document.getElementById('wrScaler');
+  sc.innerHTML = '<div class="wr-live">' + WR.slides[i].html + '</div>';
+  // numeri che salgono da zero (il valore finale è già nel markup)
+  sc.querySelectorAll('[data-count]').forEach(el => {
+    const fin = parseFloat(el.dataset.count); if (isNaN(fin)) return;
+    const t0 = performance.now(), dur = 900;
+    const step = now => {
+      const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(fin * e);
+      if (p < 1 && WR.open) requestAnimationFrame(step);
+    };
+    el.textContent = '0';
+    setTimeout(() => requestAnimationFrame(step), 300);
+  });
+  document.querySelectorAll('#wrBars .wr-bar').forEach((b, j) => {
+    b.classList.toggle('done', j < i);
+    b.querySelector('i').style.width = j < i ? '100%' : '0';
+  });
+  wrFoot();
+  // prepara in anticipo l'immagine di questa storia, così il tasto "condividi" risponde subito
+  const cur = i;
+  setTimeout(() => { if (WR.open && WR.idx === cur) wrCapture(cur).catch(() => {}); }, 1400);
+}
+
+function wrFoot() {
+  const f = document.getElementById('wrFoot');
+  if (!f) return;
+  const last = WR.idx === wrUltima();
+  const ico = {
+    wa: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.97L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm4.52 11.99c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.42h-.47c-.16 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74 1.53.66 2.12.72 2.88.6.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg>',
+    ig: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 01-1.38-.9 3.7 3.7 0 01-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16zm0 1.62c-3.14 0-3.51.01-4.75.07-1.15.05-1.77.24-2.19.41-.55.21-.94.47-1.35.88-.41.41-.67.8-.88 1.35-.16.42-.36 1.04-.41 2.19-.06 1.24-.07 1.61-.07 4.75s.01 3.51.07 4.75c.05 1.15.25 1.77.41 2.19.21.55.47.94.88 1.35.41.41.8.67 1.35.88.42.16 1.04.36 2.19.41 1.24.06 1.61.07 4.75.07s3.51-.01 4.75-.07c1.15-.05 1.77-.25 2.19-.41.55-.21.94-.47 1.35-.88.41-.41.67-.8.88-1.35.16-.42.36-1.04.41-2.19.06-1.24.07-1.61.07-4.75s-.01-3.51-.07-4.75c-.05-1.15-.25-1.77-.41-2.19a3.6 3.6 0 00-.88-1.35 3.6 3.6 0 00-1.35-.88c-.42-.16-1.04-.36-2.19-.41-1.24-.06-1.61-.07-4.75-.07zM12 6.87A5.13 5.13 0 106.87 12 5.13 5.13 0 0012 6.87zm0 8.46A3.33 3.33 0 1115.33 12 3.33 3.33 0 0112 15.33zm6.54-8.66a1.2 1.2 0 11-1.2-1.2 1.2 1.2 0 011.2 1.2z"/></svg>',
+    dl: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 15.5l-4-4h2.5V4h3v7.5H16l-4 4zM5 18h14v2H5v-2z"/></svg>',
+    sh: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l4.5 4.5-1.4 1.4L13 6.8V15h-2V6.8L8.9 8.9 7.5 7.5 12 3zM5 13h2v6h10v-6h2v8H5v-8z"/></svg>'
+  };
+  // sull'ultima storia i pulsanti stanno sopra la fascia "Gioca anche tu", senza coprirla
+  f.style.bottom = last ? Math.round(56 * (WR.scale || 1)) + 'px' : '0';
+  f.style.background = last ? 'none' : '';
+  f.innerHTML = last
+    ? `<button class="wr-fb wa" onclick="wrShare(${WR.idx},'wa')">${ico.wa}WhatsApp</button>
+       <button class="wr-fb ig" onclick="wrShare(${WR.idx},'ig')">${ico.ig}Storia</button>
+       <button class="wr-fb" onclick="wrShare(${WR.idx},'dl')">${ico.dl}Scarica</button>`
+    : `<button class="wr-fb" onclick="wrShare(${WR.idx},'share')">${ico.sh}Condividi questa storia</button>`;
+}
+
+function wrTick(ts) {
+  if (!WR.open) return;
+  if (WR.last === null) WR.last = ts;
+  const dt = ts - WR.last; WR.last = ts;
+  const bar = document.querySelectorAll('#wrBars .wr-bar i')[WR.idx];
+  if (WR.idx === wrUltima()) {
+    if (bar) bar.style.width = '100%';           // l'ultima storia resta ferma: è quella da condividere
+  } else if (!WR.paused && !document.hidden) {
+    WR.elapsed += dt;
+    const p = Math.min(1, WR.elapsed / WR.dur);
+    if (bar) bar.style.width = (p * 100) + '%';
+    if (p >= 1) wrGo(WR.idx + 1);
+  }
+  WR.raf = requestAnimationFrame(wrTick);
+}
+
+// tocco: destra avanti, sinistra indietro, tieni premuto per fermare, trascina giù per chiudere
+function wrInitInput() {
+  const st = document.getElementById('wrStage');
+  if (!st || st.dataset.ready) return;
+  st.dataset.ready = '1';
+  const ignora = e => e.target.closest('.wr-foot,.wr-x');
+  st.addEventListener('pointerdown', e => {
+    if (ignora(e)) return;
+    WR.downAt = performance.now(); WR.downX = e.clientX; WR.downY = e.clientY;
+    WR.paused = true;
+  });
+  st.addEventListener('pointerup', e => {
+    if (ignora(e) || !WR.downAt) return;
+    const held = performance.now() - WR.downAt, dy = e.clientY - WR.downY;
+    WR.downAt = 0; WR.paused = false;
+    if (dy > 90) { wrClose(); return; }
+    if (held > 350) return;                       // era una pausa, non un tocco
+    const r = st.getBoundingClientRect();
+    if (e.clientX - r.left < r.width * 0.33) wrGo(WR.idx - 1 < 0 ? 0 : WR.idx - 1);
+    else if (WR.idx < wrUltima()) wrGo(WR.idx + 1);
+  });
+  st.addEventListener('pointercancel', () => { WR.downAt = 0; WR.paused = false; });
+  window.addEventListener('resize', () => { if (WR.open) wrLayout(); });
+  document.addEventListener('keydown', e => {
+    if (!WR.open) return;
+    if (e.key === 'ArrowRight') { if (WR.idx < wrUltima()) wrGo(WR.idx + 1); }
+    else if (e.key === 'ArrowLeft') wrGo(Math.max(0, WR.idx - 1));
+    else if (e.key === 'Escape') wrClose();
+  });
+}
+
+/* ── immagini 1080×1920 e condivisione ── */
+function wrCapture(i) {
+  if (WR.files[i]) return Promise.resolve(WR.files[i]);
+  if (WR.busy[i]) return WR.busy[i];
+  if (typeof html2canvas === 'undefined' || !WR.slides[i]) return Promise.reject(new Error('non disponibile'));
+  WR.busy[i] = (async () => {
+    const host = document.createElement('div');
+    host.className = 'wr-cap';
+    host.innerHTML = WR.slides[i].html;
+    document.body.appendChild(host);
+    try {
+      const c = await html2canvas(host.firstElementChild, { scale: 3, width: 360, height: 640, backgroundColor: null, useCORS: true, logging: false });
+      const blob = await new Promise(r => c.toBlob(r, 'image/png'));
+      const f = new File([blob], 'FantaLibertas_Wrapped_' + (i + 1) + '.png', { type: 'image/png' });
+      WR.files[i] = f;
+      return f;
+    } finally {
+      host.remove();
+      delete WR.busy[i];
+    }
+  })();
+  return WR.busy[i];
+}
+
+function wrToast(msg, ms) {
+  const t = document.getElementById('wrToast');
+  if (!t) return;
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._h);
+  t._h = setTimeout(() => t.classList.remove('show'), ms || 2600);
+}
+
+function wrDownload(f) {
+  const url = URL.createObjectURL(f);
+  const a = document.createElement('a');
+  a.href = url; a.download = f.name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 6000);
+  wrToast('📥 Immagine salvata');
+}
+
+// iPhone vuole la condivisione nello stesso tocco: per questo l'immagine viene preparata prima
+function wrShare(i, dove) {
+  const d = WR.d || {};
+  const testo = 'Il mio FantaLibertas Wrapped ' + wrStagione() + ' 🏀❤️'
+    + (d.pos ? ' Sono ' + d.pos + '° su ' + d.suTotale + '!' : '')
+    + ' Gioca anche tu: https://' + WR_URL;
+  const f = WR.files[i];
+  if (!f) {
+    wrToast('⏳ Preparo l\'immagine… tocca di nuovo tra un attimo', 3200);
+    wrCapture(i).then(() => wrToast('✅ Pronta! Tocca di nuovo per condividerla')).catch(() => wrToast('Non riesco a creare l\'immagine, riprova'));
+    return;
+  }
+  if (dove === 'dl') { wrDownload(f); return; }
+  if (navigator.canShare && navigator.canShare({ files: [f] })) {
+    navigator.share({ files: [f], text: testo }).catch(err => {
+      if (err && err.name !== 'AbortError') wrFallback(f, dove, testo);
+    });
+  } else {
+    wrFallback(f, dove, testo);
+  }
+}
+function wrFallback(f, dove, testo) {
+  if (dove === 'wa' && typeof _fallbackCondivisione === 'function') { _fallbackCondivisione(f, 'whatsapp', testo); return; }
+  if (dove === 'ig' && typeof _fallbackCondivisione === 'function') { _fallbackCondivisione(f, 'instagram', testo); return; }
+  wrDownload(f);
+}
+
+/* ── pagina "Il tuo Wrapped è pronto" dopo Partecipa ── */
+let _wrNext = null;
+function mostraPaginaWrapped(d, next, etichetta) {
+  _wrNext = next;
+  ['stepReg', 'stepVoto', 'stepVotoRO'].forEach(id => { const el = document.getElementById(id); if (el) el.style.display = 'none'; });
+  const pg = document.getElementById('stepWrapped');
+  if (!pg) { const f = _wrNext; _wrNext = null; if (f) f(); return; }
+  document.getElementById('wriNome').textContent = (d.nome || 'Tifoso').split(' ')[0];
+  document.getElementById('wriSeason').textContent = wrStagione();
+  document.getElementById('wriN').textContent = WR.slides.length;
+  document.getElementById('wriPrev').innerHTML = WR.slides[0].html + '<div class="wri-play"></div>';
+  const chip = (v, l) => `<span class="wri-chip"><b>${v}</b>${l}</span>`;
+  document.getElementById('wriChips').innerHTML =
+    chip(d.giornate, d.giornate === 1 ? 'giornata' : 'giornate')
+    + chip(wrN(d.punti, 1), 'punti')
+    + (d.pos ? chip(d.pos + '°', 'in classifica') : '')
+    + (d.topGiocatori && d.topGiocatori[0] ? chip('⭐', wrSplitNome(d.topGiocatori[0].name).last) : '');
+  document.getElementById('wriGo').textContent = etichetta || 'Continua →';
+  pg.style.display = 'block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  // la card riassuntiva viene preparata subito: i tasti di condivisione rispondono al primo tocco
+  setTimeout(() => wrCapture(wrUltima()).catch(() => {}), 400);
+}
+function wrContinua() {
+  const pg = document.getElementById('stepWrapped');
+  if (pg) pg.style.display = 'none';
+  const f = _wrNext; _wrNext = null;
+  if (f) f();
+}
+
+// dal profilo: apre il Wrapped dell'email cercata
+async function condividiWrapped() {
+  const d = window._profilo;
+  if (!wrHaDati(d)) { alert('Il Wrapped si sblocca dopo la prima giornata giocata.'); return; }
+  wrToast('⏳ Preparo il tuo Wrapped…', 1800);
+  await wrPrepare(d);
+  wrOpen(0);
+}
+
+function conTimeout(p, ms) {
+  return Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), ms))]);
+}
+
+wrInitInput();
+
 function _dlBlob(blob) {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a'); a.href = url; a.download = 'FantaLibertas_Wrapped.png';
