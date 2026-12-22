@@ -1819,6 +1819,26 @@ let pronosticiScelti = {}; // scelte utente in sessione: { p1:"Trapani", ... }
    Se un file manca, al suo posto compaiono le iniziali: nessun errore.
    I loghi dei pronostici della giornata vengono presi in automatico da "pronostici".
 ──────────────────────────────────────────────────────────────── */
+/* ────────────────────────────────────────────────────────────────
+   WRAPPED: ACCESO / SPENTO
+   attivo:   false = spento subito, a mano
+   scadenza: ultimo giorno in cui il Wrapped è visibile (formato "AAAA-MM-GG").
+             Dal giorno dopo si spegne da solo, senza toccare altro.
+             Lascia "" per non avere scadenza.
+   Da spento: niente pagina dopo "Partecipa" (si va dritti al voto),
+   niente pulsante nel Profilo e il caricamento torna leggero come prima.
+──────────────────────────────────────────────────────────────── */
+let wrappedConfig = {
+  attivo:   true,
+  scadenza: "2027-01-05"
+};
+function wrAttivo() {
+  if (!wrappedConfig || !wrappedConfig.attivo) return false;
+  if (!wrappedConfig.scadenza) return true;
+  const fine = new Date(wrappedConfig.scadenza + 'T23:59:59');
+  return isNaN(fine) || new Date() <= fine;   // data scritta male: resta acceso, non si rompe nulla
+}
+
 let loghiSquadre = {
   "Libertas": "libertas1.png",  "Pesaro": "pesaro.png",       "Avellino": "avellino.png",
   "Rieti": "rieti.png",         "Vigevano": "vigevano.png",   "Mestre": "mestre.png",
@@ -2341,7 +2361,7 @@ async function submitReg() {
   try {
     const [voto, prof] = await Promise.all([
       votingClosed ? Promise.resolve(null) : getVotoUtente(email, mid),
-      conTimeout(getProfiloData(email), 8000).catch(() => null)   // il Wrapped non deve mai bloccare il voto
+      wrAttivo() ? conTimeout(getProfiloData(email), 8000).catch(() => null) : Promise.resolve(null)   // il Wrapped non deve mai bloccare il voto
     ]);
 
     // cosa succede dopo la pagina Wrapped (o subito, se non c'è un Wrapped da mostrare)
@@ -2358,7 +2378,7 @@ async function submitReg() {
       next = () => vaiAlVoto(email, nome); etichetta = 'Continua al voto →';
     }
 
-    if (wrHaDati(prof)) {
+    if (wrAttivo() && wrHaDati(prof)) {
       try { await wrPrepare(prof); mostraPaginaWrapped(prof, next, etichetta); return; }
       catch (err) { /* se il Wrapped non si prepara, si prosegue normalmente */ }
     }
@@ -4928,7 +4948,7 @@ function renderProfilo(d) {
     <div class="prof-sect">Andamento punti</div>
     <div class="prof-trend">${trendHtml}</div>
     <button class="prof-share-btn" onclick="condividiPosizione()">📲 Condividi la mia posizione</button>
-    <button class="prof-wrap-btn" onclick="condividiWrapped()">🎁 Genera il tuo Wrapped</button>`;
+    ${wrAttivo() ? '<button class="prof-wrap-btn" onclick="condividiWrapped()">🎁 Genera il tuo Wrapped</button>' : ''}`;
   animaNumeri(cont);
 }
 
@@ -5514,6 +5534,7 @@ function wrContinua() {
 
 // dal profilo: apre il Wrapped dell'email cercata
 async function condividiWrapped() {
+  if (!wrAttivo()) return;
   const d = window._profilo;
   if (!wrHaDati(d)) { alert('Il Wrapped si sblocca dopo la prima giornata giocata.'); return; }
   wrToast('⏳ Preparo il tuo Wrapped…', 1800);
