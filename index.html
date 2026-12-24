@@ -1295,14 +1295,14 @@ input:focus{box-shadow:0 0 0 3px rgba(174,16,64,0.25),0 0 18px rgba(174,16,64,0.
     </div>
     <div class="match-hero">
       <div class="mh-side" id="mhHome"></div>
-      <div class="match-title" id="matchTitle"><span class="mt-part">Libertas Livorno</span> <span class="mt-vs">vs</span> <span class="mt-part">VL Pesaro </span></div>
+      <div class="match-title" id="matchTitle"><span class="mt-part">Libertas Livorno</span> <span class="mt-vs">vs</span> <span class="mt-part">Sebastiani Rieti</span></div>
       <div class="mh-side" id="mhAway"></div>
     </div>
     <div class="match-meta">
       <div class="deadline-box" id="cdChip">
         <div class="dl-label" data-def="⏱ Countdown to Next Match">⏱ Countdown to Next Match</div>
         <div class="dl-body">
-          <span class="dl-date"><span id="matchDateLabel">Mercoledì 23 Dicembre 20:45</span></span>
+          <span class="dl-date"><span id="matchDateLabel">Mercoledì 30 Dicembre 20:45</span></span>
           <span class="dl-sep"></span>
           <span class="dl-count"><span id="cdVal">--:--:--</span></span>
         </div>
@@ -1708,7 +1708,7 @@ const SK_CONFIG   = 'fl_config_v2';
 
 let players = [
   {id:1,name:"Matthew James Tiby",    role:"Ala grande",  cost:7, stats:["23.1 ppg","6.2 rpg"], photo:"tiby.png"},
-  {id:2,name:"Jayvon Graves",    role:"Playmaker",  cost:7, stats:["23.1 ppg","6.2 rpg"], photo:"graves.png"},
+  {id:2,name:"Jayvon Graves",    role:"Playmaker",  cost:6, stats:["23.1 ppg","6.2 rpg"], photo:"graves.png"},
   {id:3,name:"Luca Tozzi",   role:"Ala grande",     cost:4, stats:["17.4 ppg","3.1 apg"], photo:"tozzi.png"},
   {id:4,name:"Matteo Piccoli",       role:"Guardia", cost:4, stats:["12.8 ppg","2.9 rpg"], photo:"piccoli.png"},
   {id:5,name:"Nicolò Filoni",role:"Ala",         cost:2, stats:["19.2 ppg","5.5 rpg"], photo:"filoni.png"},
@@ -1736,6 +1736,7 @@ let matchesHistory = {};
    Formato: { matchId, matchName, date, vals:{ idGiocatore: valutazione } }
 ──────────────────────────────────────────────────────────────── */
 let valutazioniStorico = [
+  { matchId:"20261223", matchName:"Libertas Livorno vs VL Pesaro ", date:"2026-12-23", vals:{1:25,2:12,3:11,4:4,5:6,6:1,7:6,8:0,9:14,10:8,11:3,12:-2} },
   { matchId:"20261220", matchName:"Avellino Basket vs Libertas Livorno", date:"2026-12-20", vals:{1:20,2:23,3:2,4:18,5:4,6:5,7:13,8:0,9:-8,10:-1,11:0,12:0} },
   { matchId:"20261216", matchName:"Libertas Livorno vs UEB Cividale", date:"2026-12-16", vals:{1:18,2:13,3:4,4:-1,5:8,6:6,7:3,8:0,9:12,10:11,11:0,12:-1} },
   { matchId:"20261213", matchName:"Basket Rimini vs Libertas Livorno", date:"2026-12-13", vals:{1:22,2:2,3:21,4:13,5:0,6:2,7:3,8:12,9:12,10:0,11:0,12:-2} },
@@ -1763,6 +1764,7 @@ let valutazioniStorico = [
    Formato: { matchId, vincenti:{ idPronostico: "Squadra vincente" } }
 ──────────────────────────────────────────────────────────────── */
 let pronosticiEsiti = [
+  { matchId:"20261223", vincenti:{p1:"Libertas Livorno", p2:"Avellino Basket", p3:"Gemini Mestre"} },
   { matchId:"20261220", vincenti:{p1:"Libertas Livorno", p2:"LL:% Tiri Liberi maggiore 70%", p3:"LL:% Tiri da 3 maggiore 35%"} },
   { matchId:"20261216", vincenti:{p1:"Reale Mutua Torino", p2:"Elachem Vigevano", p3:"Libertas Livorno"} },
   { matchId:"20261213", vincenti:{p1:"Unieuro Forlì", p2:"Ruvo di Puglia", p3:"Reale Mutua Torino"} },
@@ -1784,7 +1786,7 @@ let pronosticiEsiti = [
 // utente corrente in sessione (non persistito)
 let currentUser = null; // { nome, cognome, email, assoc }
 let selected = [];
-let kickoffDate = new Date('2026-12-23T20:45');
+let kickoffDate = new Date('2026-12-30T20:45');
 let matchId = kickoffDate.toISOString().slice(0,10).replace(/-/g,''); // es. "20260610" — uguale per tutti
 let countdownTimer = null;
 let votingClosed = false;
@@ -1797,7 +1799,7 @@ let votingClosed = false;
 ──────────────────────────────────────────────────────────────── */
 let matchTeams = {
   casa:      { nome: "Libertas", logo: "libertas1.png" },
-  trasferta: { nome: "Pesaro",         logo: "pesaro.png" }
+  trasferta: { nome: "Rieti",         logo: "rieti.png" }
 };
 
 /* ────────────────────────────────────────────────────────────────
@@ -1807,9 +1809,9 @@ let matchTeams = {
    Ogni pronostico indovinato: +10 punti · sbagliato: -10 punti.
 ──────────────────────────────────────────────────────────────── */
 let pronostici = [
-  { id:"p1", casa:"Libertas Livorno",       casaLogo:"libertas1.png",  trasferta:"VL Pesaro", trasfertaLogo:"pesaro.png" },
-  { id:"p2", casa:"Sebastiani Rieti",       casaLogo:"rieti.png",  trasferta:"Avellino Basket", trasfertaLogo:"avellino.png" },
-  { id:"p3", casa:"Elachem Vigevano", casaLogo:"vigevano.png",   trasferta:"Gemini Mestre",  trasfertaLogo:"mestre.png" },
+  { id:"p1", casa:"Libertas Livorno",       casaLogo:"libertas1.png",  trasferta:"Sebastiani Rieti", trasfertaLogo:"rieti.png" },
+  { id:"p2", casa:"Ruvo di Puglia",       casaLogo:"ruvo.png",  trasferta:"JuveCasertas", trasfertaLogo:"caserta.png" },
+  { id:"p3", casa:"% tiri liberi LL maggiore 75%", casaLogo:"libertas1.png",   trasferta:"% tiri liberi LL minore 75%",  trasfertaLogo:"libertas1.png" },
 ];
 let pronosticiScelti = {}; // scelte utente in sessione: { p1:"Trapani", ... }
 
@@ -1878,10 +1880,10 @@ function isSquadraVera(t) {
 ──────────────────────────────────────────────────────────────── */
 let sponsorGiornata = {
   attivo: true,
-  foto:  "guglie.png",   // immagine principale dello sponsor (carica su GitHub, root)
+  foto:  "partner.png",   // immagine principale dello sponsor (carica su GitHub, root)
   logo:  "",              // logo sponsor (facoltativo)
-  nome:  "Da Guglie Enoteca Ristorante, Via Primo Levi 29",              // nome sponsor (facoltativo, mostrato sotto)
-  social: "https://www.instagram.com/daguglie.ristorante?dmpr=MTNlcGVtejNpMDc2"              // link pagina social sponsor (facoltativo): mostra "Seguici sui nostri canali social"
+  nome:  "Buone Feste dai Partner Associazione Tifosi Libertas 1947!",              // nome sponsor (facoltativo, mostrato sotto)
+  social: "% tiri liberi LL maggiore 75%"              // link pagina social sponsor (facoltativo): mostra "Seguici sui nostri canali social"
 };
 
 /* ────────────────────────────────────────────────────────────────
